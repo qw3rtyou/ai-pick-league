@@ -51,8 +51,10 @@ async function apiGet(path) {
   for (let attempt = 0; attempt <= 2; attempt++) {
     let res;
     try {
+      console.log(`[fetch-data] GET ${path}`);
       res = await fetch(url, {
         headers: { Authorization: `Bearer ${API_KEY}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
       });
     } catch (err) {
       throw new Error(`네트워크 오류 ${path}: ${err.message}`);
