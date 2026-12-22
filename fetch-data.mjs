@@ -91,7 +91,7 @@ function pickCategories(all) {
   const eligible = all.filter((c) =>
     c.key && c.name_ko &&
     (c.brands ?? 0) >= BRANDS_PER_CATEGORY &&
-    Array.isArray(c.leaders) && c.leaders.length >= 5);
+    Array.isArray(c.leaders) && c.leaders.length >= 3);
   const ranked = eligible
     .map((c) => ({ c, s: categoryScore(c) }))
     .sort((a, b) => b.s - a.s || String(a.c.key).localeCompare(String(b.c.key)));
@@ -116,8 +116,7 @@ function pickCategories(all) {
 
 /* ---------- 브랜드 정규화 ---------- */
 function trendFromHistory(history, entityId, currentScore) {
-  const ent = (history.entities || []).find((e) => String(e.id) === String(entityId));
-  const points = (ent?.points || [])
+  const points = (history.points || []).filter((p) => String(p.entity_id) === String(entityId))
     .filter((p) => typeof p.score === "number")
     .sort((a, b) => String(a.week_start).localeCompare(String(b.week_start)));
   const scores = points.slice(-TREND_WEEKS).map((p) => p.score);
