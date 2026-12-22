@@ -1,0 +1,646 @@
+(function () {
+  "use strict";
+  var PICK_COUNT = 5, CAPITAL = 1000000;
+  var state = {
+    data: null, category: "전체", query: "", sort: "rank",
+    picks: [],            // brand id 배열 (선택 순서)
+    weights: {},          // id -> 배분 %
+    challenger: null      // 초대 링크로 들어온 상대 포트폴리오
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
+  var pct = function (r) { return (r >= 0 ? "+" : "") + (r * 100).toFixed(1) + "%"; };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  function brand(id) {
+    return state.data.brands.filter(function (b) { return b.id === id; })[0];
+  }
+  function toast(msg) {
+    $("toast").textContent = msg;
+    setTimeout(function () { $("toast").textContent = ""; }, 3500);
+  }
+
+  /* ---------- 종목 분석 지표 ---------- */
+  function weeklyReturns(b) {
+    var out = [];
+    for (var i = 1; i < b.trend.length; i++) {
+      out.push(b.trend[i - 1] > 0 ? b.trend[i] / b.trend[i - 1] - 1 : 0);
+    }
+    return out;
+  }
+  function trendReturn(b) { return b.trend[3] / b.trend[0] - 1; }
+  function momentum1w(b) { return b.trend[2] > 0 ? b.trend[3] / b.trend[2] - 1 : 0; }
+  function volatility(b) {
+    var r = weeklyReturns(b);
+    var mean = r.reduce(function (s, v) { return s + v; }, 0) / r.length;
+    var varSum = r.reduce(function (s, v) { return s + (v - mean) * (v - mean); }, 0) / r.length;
+    return Math.sqrt(varSum);
+  }
+  function streak(b) {
+    var dir = 0, count = 0;
+    for (var i = b.trend.length - 1; i > 0; i--) {
+      var d = Math.sign(b.trend[i] - b.trend[i - 1]);
+      if (d === 0) break;
+      if (dir === 0) dir = d;
+      if (d !== dir) break;
+      count++;
+    }
+    return { dir: dir, count: count };
+  }
+  function riskGrade(b) {
+    var vol = volatility(b), ret = trendReturn(b), st = streak(b);
+    if (vol >= 0.055 || (st.dir < 0 && st.count >= 3)) return { label: "하이리스크", cls: "risk-high" };
+    if (ret >= 0.05) return { label: "성장", cls: "risk-growth" };
+    return { label: "안정", cls: "risk-safe" };
+  }
+  function momentumLabel(b) {
+    var m1 = momentum1w(b), r = weeklyReturns(b);
+    var prevAvg = (r[0] + r[1]) / 2;
+    if (Math.sign(m1) !== 0 && Math.sign(trendReturn(b)) !== 0 &&
+        Math.sign(m1) !== Math.sign(trendReturn(b))) return "반전 신호";
+    if (m1 > prevAvg + 0.01) return "모멘텀 가속";
+    if (m1 < prevAvg - 0.01) return "모멘텀 둔화";
+    return "모멘텀 유지";
+  }
+  function relativeStrength(b) {
+    var peers = state.data.brands.filter(function (x) { return x.category === b.category; });
+    if (peers.length < 2) return 50;
+    var sorted = peers.slice().sort(function (a, c) { return trendReturn(c) - trendReturn(a); });
+    var idx = sorted.indexOf(b);
+    return Math.round(100 * (1 - idx / (sorted.length - 1)));
+  }
+  function sparkline(b) {
+    var w = 84, h = 30, pad = 3;
+    var min = Math.min.apply(null, b.trend), max = Math.max.apply(null, b.trend);
+    var span = max - min || 1;
+    var pts = b.trend.map(function (v, i) {
+      var x = pad + (w - pad * 2) * i / (b.trend.length - 1);
+      var y = h - pad - (h - pad * 2) * (v - min) / span;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    return '<svg class="spark" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+      '<polyline class="' + (trendReturn(b) >= 0 ? "spark-up" : "spark-down") +
+      '" points="' + pts + '"/></svg>';
+  }
+  function moveHtml(b) {
+    var d = b.prevRank - b.rank;
+    if (d > 0) return '<span class="move up">▲ ' + d + '계단</span>';
+    if (d < 0) return '<span class="move down">▼ ' + (-d) + '계단</span>';
+    return '<span class="move flat">— 유지</span>';
+  }
+
+  /* ---------- 로컬 기록 (업적/챌린지/예측) ---------- */
+  var STORE_KEY = "aiPickLeague.v1";
+  var store = { achievements: {}, challenges: {}, prediction: null, predictionHistory: [] };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved) store = Object.assign(store, saved);
+  } catch (e) { /* localStorage 불가 환경이면 메모리로만 동작 */ }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  /* ---------- 렌더링: 종목 목록 ---------- */
+  function renderTicker() {
+    var items = state.data.brands.slice()
+      .sort(function (a, b) { return Math.abs(trendReturn(b)) - Math.abs(trendReturn(a)); })
+      .slice(0, 14)
+      .map(function (b) {
+        var r = trendReturn(b);
+        return "<span>" + esc(b.name) + ' <b class="' + (r >= 0 ? "t-up" : "t-down") + '">' +
+          pct(r) + "</b></span>";
+      }).join("");
+    $("tickerTrack").innerHTML = items + items;
+  }
+
+  function renderTabs() {
+    $("catTabs").innerHTML = state.data.categories.map(function (c) {
+      return '<button type="button" class="cat-tab' + (c === state.category ? " active" : "") +
+        '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("catTabs").children, function (btn) {
+      btn.addEventListener("click", function () {
+        state.category = btn.getAttribute("data-cat");
+        renderTabs(); renderBrands();
+      });
+    });
+  }
+
+  var SORTERS = {
+    rank: function (a, b) { return a.rank - b.rank || b.score - a.score; },
+    return: function (a, b) { return trendReturn(b) - trendReturn(a); },
+    momentum: function (a, b) { return momentum1w(b) - momentum1w(a); },
+    volatility: function (a, b) { return volatility(b) - volatility(a); },
+    score: function (a, b) { return b.score - a.score; }
+  };
+
+  function renderBrands() {
+    var q = state.query.trim().toLowerCase();
+    var list = state.data.brands.filter(function (b) {
+      if (q) return (b.name + " " + b.category).toLowerCase().indexOf(q) !== -1;
+      return state.category === "전체" || b.category === state.category;
+    }).sort(SORTERS[state.sort] || SORTERS.rank);
+    $("emptyNote").hidden = list.length > 0;
+    $("brandList").innerHTML = list.map(function (b) {
+      var picked = state.picks.indexOf(b.id) !== -1;
+      var r = trendReturn(b), risk = riskGrade(b), st = streak(b);
+      var streakText = st.count >= 2
+        ? st.count + "주 연속 " + (st.dir > 0 ? "상승" : "하락") : "추세 혼조";
+      return '<button type="button" class="brand-row' + (picked ? " picked" : "") +
+        '" data-id="' + esc(b.id) + '" aria-pressed="' + picked + '">' +
+        '<span class="brand-rank">' + b.rank + "<small>" + esc(b.category) + "</small></span>" +
+        '<span class="brand-main"><span class="brand-name">' + esc(b.name) + "</span>" +
+        '<span class="brand-meta" style="display:block">AI 추천 점수 ' + b.score +
+        " · 지난주 " + b.prevRank + "위</span>" +
+        '<span class="brand-tags"><span class="tag ' + risk.cls + '">' + risk.label + "</span>" +
+        '<span class="tag">' + momentumLabel(b) + "</span>" +
+        '<span class="tag">' + streakText + "</span></span>" +
+        '<span class="brand-analysis" style="display:block">최근 1주 ' + pct(momentum1w(b)) +
+        " · 변동성 " + (volatility(b) * 100).toFixed(1) + "%" +
+        " · 카테고리 상대강도 " + relativeStrength(b) + "</span></span>" +
+        sparkline(b) +
+        moveHtml(b) +
+        '<span class="brand-price"><span class="price">' + fmt(b.score * 1000) + "</span>" +
+        '<span class="trend" style="display:block;color:' + (r >= 0 ? "var(--up)" : "var(--down)") +
+        '">4주 ' + pct(r) + "</span></span>" +
+        '<span class="pick-tag">내 로스터에 있음 — 다시 누르면 빼기</span>' +
+        "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("brandList").children, function (row) {
+      row.addEventListener("click", function () { togglePick(row.getAttribute("data-id")); });
+    });
+  }
+
+  function renderRoster() {
+    var slots = "";
+    for (var i = 0; i < PICK_COUNT; i++) {
+      var b = state.picks[i] ? brand(state.picks[i]) : null;
+      slots += '<div class="slot' + (b ? " filled" : "") + '">' +
+        (b ? esc(b.name) : (i + 1) + "번 픽") + "</div>";
+    }
+    $("rosterSlots").innerHTML = slots;
+    var btn = $("settleBtn"), left = PICK_COUNT - state.picks.length;
+    btn.disabled = left !== 0;
+    btn.textContent = left === 0 ? "정산하러 가기" :
+      left + "개 더 고르면 정산 가능";
+  }
+
+  function togglePick(id) {
+    var i = state.picks.indexOf(id);
+    if (i !== -1) {
+      state.picks.splice(i, 1); delete state.weights[id];
+    } else {
+      if (state.picks.length >= PICK_COUNT) {
+        toast("로스터가 가득 찼다. 하나 빼고 다시 골라라.");
+        return;
+      }
+      state.picks.push(id);
+    }
+    if (state.picks.length === PICK_COUNT) equalize();
+    renderBrands(); renderRoster();
+    if (state.picks.length === PICK_COUNT) renderSettle();
+    else { $("settleSection").hidden = true; renderMissions(); }
+  }
+
+  function equalize() {
+    state.picks.forEach(function (id) { state.weights[id] = 100 / PICK_COUNT; });
+  }
+
+  /* ---------- 포트폴리오 분석 ---------- */
+  function portfolioReturn(picks, weights) {
+    return picks.reduce(function (sum, id) {
+      var b = brand(id);
+      return b ? sum + (weights[id] / 100) * trendReturn(b) : sum;
+    }, 0);
+  }
+  function portfolioAnalysis() {
+    var picks = state.picks.map(brand);
+    var cats = {};
+    picks.forEach(function (b) { cats[b.category] = true; });
+    var uniqueCats = Object.keys(cats).length;
+    var hhi = state.picks.reduce(function (s, id) {
+      var w = state.weights[id] / 100; return s + w * w;
+    }, 0);
+    var diversification = Math.round((uniqueCats / PICK_COUNT) * 60 +
+      Math.max(0, (1 - hhi) / 0.8) * 40);
+    var expectedVol = Math.sqrt(state.picks.reduce(function (s, id) {
+      var w = state.weights[id] / 100;
+      return s + Math.pow(w * volatility(brand(id)), 2);
+    }, 0));
+    var avgMomentum = state.picks.reduce(function (s, id) {
+      return s + (state.weights[id] / 100) * momentum1w(brand(id));
+    }, 0);
+    var highRisk = picks.filter(function (b) { return riskGrade(b).label === "하이리스크"; }).length;
+    var safe = picks.filter(function (b) { return riskGrade(b).label === "안정"; }).length;
+    var fallers = picks.filter(function (b) { return trendReturn(b) < 0; }).length;
+    var style = highRisk >= 3 ? "공격형" :
+      fallers >= 3 ? "역발상형" :
+      safe >= 4 ? "안정형" : "균형형";
+    return {
+      uniqueCats: uniqueCats, diversification: diversification,
+      expectedVol: expectedVol, avgMomentum: avgMomentum, style: style,
+      highRisk: highRisk, safe: safe, fallers: fallers
+    };
+  }
+  function gradeOf(r) {
+    if (r >= 0.30) return "S";
+    if (r >= 0.15) return "A";
+    if (r >= 0) return "B";
+    return "C";
+  }
+  var VERDICTS = {
+    S: ["AI 추천 흐름을 제대로 읽었다. 이 픽, 다음 주에도 들고 갈 만하다.",
+        "드래프트 만점이다. 오르는 계단만 골라 탔다."],
+    A: ["상승 픽을 잘 골랐다. 하락 픽 하나만 갈아타면 S등급이다.",
+        "모멘텀이 살아 있는 종목 위주였다. 배분만 다듬으면 된다."],
+    B: ["본전 위. 순위가 꺾이는 픽이 발목을 잡고 있다.",
+        "무난한 픽이다. 다음 주엔 스트릭이 이어지는 종목에 더 걸어봐라."],
+    C: ["AI 추천이 식는 브랜드를 너무 오래 들고 있었다.",
+        "전부 역행했다. 다음 주 드래프트에서는 오르는 계단부터 봐라."]
+  };
+  function verdict(r) {
+    var list = VERDICTS[gradeOf(r)];
+    var seed = state.picks.join("").length + Math.round(r * 1000);
+    return list[Math.abs(seed) % list.length];
+  }
+
+  /* ---------- 위클리 챌린지 / 업적 ---------- */
+  var CHALLENGES = [
+    { id: "contrarian", name: "역발상 챌린지",
+      desc: "4주 하락 종목 3개 이상을 포함하고 전체 수익 +로 정산하기",
+      test: function (a, r) { return a.fallers >= 3 && r > 0; } },
+    { id: "diversified", name: "분산 챌린지",
+      desc: "카테고리 5개 전부 다르게 골라 +10% 이상 정산하기",
+      test: function (a, r) { return a.uniqueCats >= 5 && r >= 0.10; } },
+    { id: "safe", name: "안정 챌린지",
+      desc: "안정 등급 종목만으로 +5% 이상 정산하기",
+      test: function (a, r) { return a.safe >= 5 && r >= 0.05; } }
+  ];
+  var ACHIEVEMENTS = [
+    { id: "first", name: "첫 정산", desc: "처음으로 포트폴리오 정산하기",
+      test: function () { return true; } },
+    { id: "plus30", name: "+30% 달성", desc: "한 번의 정산에서 +30% 넘기기",
+      test: function (a, r) { return r >= 0.30; } },
+    { id: "sgrade", name: "S등급", desc: "정산 등급 S 받기",
+      test: function (a, r) { return gradeOf(r) === "S"; } },
+    { id: "underdog", name: "역배 픽 성공", desc: "카테고리 7위 이하 종목이 +15% 이상 오르기",
+      test: function () {
+        return state.picks.map(brand).some(function (b) {
+          return b.rank >= 7 && trendReturn(b) >= 0.15;
+        });
+      } },
+    { id: "diversifier", name: "분산왕", desc: "카테고리 5개 전부 다르게 골라 수익 내기",
+      test: function (a, r) { return a.uniqueCats >= 5 && r > 0; } },
+    { id: "concentrated", name: "집중왕", desc: "한 종목에 50% 이상 걸고 수익 내기",
+      test: function (a, r) {
+        return r > 0 && state.picks.some(function (id) { return state.weights[id] >= 50; });
+      } },
+    { id: "contrarian", name: "역발상왕", desc: "하락 종목 3개 이상 포함하고 수익 내기",
+      test: function (a, r) { return a.fallers >= 3 && r > 0; } },
+    { id: "predictor", name: "예언자", desc: "다음 주 예측 정산에서 수익 내기",
+      test: function () {
+        return store.predictionHistory.some(function (h) { return h.return > 0; });
+      } }
+  ];
+
+  function currentAnalysisAndReturn() {
+    if (state.picks.length !== PICK_COUNT) return null;
+    var sum = state.picks.reduce(function (s, id) { return s + state.weights[id]; }, 0);
+    if (sum !== 100) return null;
+    return { a: portfolioAnalysis(), r: portfolioReturn(state.picks, state.weights) };
+  }
+
+  function renderMissions() {
+    var week = state.data.weekLabel;
+    var doneThisWeek = store.challenges[week] || {};
+    var cur = currentAnalysisAndReturn();
+    $("missionList").innerHTML = CHALLENGES.map(function (c) {
+      var done = !!doneThisWeek[c.id] || (cur && c.test(cur.a, cur.r));
+      return '<div class="mission-row' + (done ? " done" : "") + '">' +
+        "<div><b>" + esc(c.name) + "</b><p>" + esc(c.desc) + "</p></div>" +
+        '<span class="mission-state">' + (done ? "달성" : "미달성") + "</span></div>";
+    }).join("");
+  }
+
+  function renderBadges() {
+    $("badgeGrid").innerHTML = ACHIEVEMENTS.map(function (a) {
+      var unlockedAt = store.achievements[a.id];
+      return '<div class="badge' + (unlockedAt ? " unlocked" : "") + '">' +
+        "<b>" + esc(a.name) + "</b><span>" + esc(a.desc) + "</span>" +
+        (unlockedAt ? '<span class="badge-date">' + esc(unlockedAt) + " 달성</span>" : "") +
+        "</div>";
+    }).join("");
+  }
+
+  function recordProgress() {
+    var cur = currentAnalysisAndReturn();
+    if (!cur) return;
+    var week = state.data.weekLabel;
+    store.challenges[week] = store.challenges[week] || {};
+    var newly = [];
+    CHALLENGES.forEach(function (c) {
+      if (!store.challenges[week][c.id] && c.test(cur.a, cur.r)) {
+        store.challenges[week][c.id] = true;
+        newly.push(c.name);
+      }
+    });
+    ACHIEVEMENTS.forEach(function (a) {
+      if (!store.achievements[a.id] && a.test(cur.a, cur.r)) {
+        store.achievements[a.id] = new Date().toISOString().slice(0, 10);
+        newly.push("업적: " + a.name);
+      }
+    });
+    if (newly.length) {
+      saveStore();
+      toast(newly.join(" · ") + " 달성!");
+    }
+    renderMissions(); renderBadges();
+  }
+
+  /* ---------- 정산 ---------- */
+  function renderSettle() {
+    $("settleSection").hidden = false;
+    $("allocList").innerHTML = state.picks.map(function (id) {
+      var b = brand(id), w = state.weights[id];
+      return '<div class="alloc-row">' +
+        '<span class="alloc-name">' + esc(b.name) + "<small>" + esc(b.category) +
+        " " + b.rank + "위 · 4주 " + pct(trendReturn(b)) + " · " + riskGrade(b).label + "</small></span>" +
+        '<span class="alloc-ctrl">' +
+        '<button type="button" data-adj="' + esc(id) + ':-5" aria-label="배분 줄이기">−</button>' +
+        '<span class="alloc-pct">' + w + "%</span>" +
+        '<button type="button" data-adj="' + esc(id) + ':5" aria-label="배분 늘리기">+</button>' +
+        "</span>" +
+        '<span class="alloc-bar"><i style="width:' + w + '%"></i></span></div>';
+    }).join("");
+    Array.prototype.forEach.call(
+      $("allocList").querySelectorAll("[data-adj]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var parts = btn.getAttribute("data-adj").split(":");
+          var id = parts[0], delta = parseInt(parts[1], 10);
+          state.weights[id] = Math.max(0, Math.min(100, state.weights[id] + delta));
+          renderSettle();
+        });
+      });
+    renderResult();
+  }
+
+  function renderResult() {
+    var sum = state.picks.reduce(function (s, id) { return s + state.weights[id]; }, 0);
+    var foot = $("allocSum").parentElement;
+    $("allocSum").textContent = "합계 " + sum + "%" + (sum === 100 ? "" : " — 100%로 맞춰야 정산된다");
+    foot.classList.toggle("bad", sum !== 100);
+    if (sum !== 100) {
+      $("resultGrade").textContent = "";
+      $("resultAsset").textContent = "—";
+      $("resultDelta").textContent = "배분 합계를 100%로 맞춰라";
+      $("portfolioAnalysis").innerHTML = "";
+      $("resultPicks").innerHTML = ""; $("resultVerdict").textContent = "";
+      renderMissions();
+      return;
+    }
+    var r = portfolioReturn(state.picks, state.weights);
+    var asset = CAPITAL * (1 + r);
+    var a = portfolioAnalysis();
+    $("resultGrade").textContent = gradeOf(r) + "등급 · " + a.style;
+    animateNumber($("resultAsset"), asset);
+    $("resultAsset").classList.toggle("neg", r < 0);
+    $("resultDelta").textContent = (r >= 0 ? "+" : "−") + fmt(Math.abs(asset - CAPITAL)) +
+      " 코인 (" + pct(r) + ")";
+    $("portfolioAnalysis").innerHTML =
+      '<div class="pa-item"><b>' + a.diversification + '점</b><span>분산도 · 카테고리 ' + a.uniqueCats + '개</span></div>' +
+      '<div class="pa-item"><b>' + (a.expectedVol * 100).toFixed(1) + '%</b><span>예상 변동성</span></div>' +
+      '<div class="pa-item"><b>' + pct(a.avgMomentum) + '</b><span>평균 1주 모멘텀</span></div>' +
+      '<div class="pa-item"><b>' + a.style + '</b><span>포트폴리오 스타일</span></div>';
+    $("resultPicks").innerHTML = state.picks.map(function (id) {
+      var b = brand(id), br = trendReturn(b);
+      return '<div class="rp-row"><span><b>' + esc(b.name) + "</b> · " +
+        state.weights[id] + "% 배분 · " + riskGrade(b).label + "</span>" +
+        '<span class="rp-ret ' + (br >= 0 ? "up" : "down") + '">' + pct(br) + "</span></div>";
+    }).join("");
+    var v = verdict(r);
+    if (state.challenger) {
+      var cr = portfolioReturn(state.challenger.picks, state.challenger.weights);
+      v += " 상대(" + state.challenger.name + ")는 " + pct(cr) + " — " +
+        (r > cr ? "네 승리다." : r < cr ? "상대 승리. 픽을 바꿔 재대결해라." : "무승부다.");
+    }
+    $("resultVerdict").textContent = v;
+    recordProgress();
+  }
+
+  function animateNumber(el, target) {
+    var start = null, from = CAPITAL;
+    function frame(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / 700);
+      el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 다음 주 예측 모드 ---------- */
+  function lockPrediction() {
+    var cur = currentAnalysisAndReturn();
+    if (!cur) { toast("픽 5개와 배분 합계 100%를 먼저 맞춰라."); return; }
+    store.prediction = {
+      weekLabel: state.data.weekLabel,
+      lockedAt: new Date().toISOString().slice(0, 10),
+      picks: state.picks.map(function (id) {
+        var b = brand(id);
+        return { id: id, name: b.name, category: b.category,
+                 weight: state.weights[id], baseScore: b.score };
+      })
+    };
+    saveStore();
+    renderPrediction();
+    toast("예측을 잠갔다. 다음 측정에서 정산된다.");
+    $("predictionBox").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function settlePredictionIfDue() {
+    var p = store.prediction;
+    if (!p || p.weekLabel === state.data.weekLabel) return;
+    var ret = 0, missing = 0;
+    p.picks.forEach(function (pick) {
+      var b = brand(pick.id);
+      if (!b || !pick.baseScore) { missing++; return; }
+      ret += (pick.weight / 100) * (b.score / pick.baseScore - 1);
+    });
+    store.predictionHistory.unshift({
+      fromWeek: p.weekLabel, toWeek: state.data.weekLabel,
+      lockedAt: p.lockedAt, return: Math.round(ret * 10000) / 10000,
+      picks: p.picks.map(function (x) { return x.name; }), missing: missing
+    });
+    store.predictionHistory = store.predictionHistory.slice(0, 10);
+    store.prediction = null;
+    if (ret > 0 && !store.achievements.predictor) {
+      store.achievements.predictor = new Date().toISOString().slice(0, 10);
+    }
+    saveStore();
+  }
+
+  function renderPrediction() {
+    var box = $("predictionBox");
+    var p = store.prediction;
+    if (!p) {
+      box.innerHTML = "아직 잠근 예측이 없다. 픽 5개를 고르고 정산 화면에서 " +
+        "<b>다음 주 예측으로 잠그기</b>를 누르면, 다음 주 측정 점수로 진짜 정산된다.";
+    } else {
+      box.innerHTML = "<b>" + esc(p.weekLabel) + "</b> 픽을 잠갔다 (" + esc(p.lockedAt) + ").<br>" +
+        p.picks.map(function (x) {
+          return esc(x.name) + " " + x.weight + "% (기준 점수 " + x.baseScore + ")";
+        }).join(" · ") +
+        "<br>다음 측정(일요일)이 반영되면 자동으로 정산된다." +
+        '<br><button class="btn-ghost" id="cancelPredictBtn" type="button">예측 취소</button>';
+      $("cancelPredictBtn").addEventListener("click", function () {
+        store.prediction = null; saveStore(); renderPrediction();
+        toast("예측을 취소했다.");
+      });
+    }
+    $("predictionHistory").innerHTML = store.predictionHistory.map(function (h) {
+      return '<div class="ph-row"><span>' + esc(h.fromWeek) + " → " + esc(h.toWeek) +
+        " · " + esc(h.picks.join(", ")) + "</span>" +
+        '<span class="ph-ret ' + (h.return >= 0 ? "up" : "down") + '">' + pct(h.return) + "</span></div>";
+    }).join("");
+  }
+
+  /* ---------- 결과 카드 (캔버스) ---------- */
+  function drawCard() {
+    var r = portfolioReturn(state.picks, state.weights);
+    var asset = CAPITAL * (1 + r);
+    var a = portfolioAnalysis();
+    var c = document.createElement("canvas");
+    c.width = 1080; c.height = 1350;
+    var x = c.getContext("2d");
+    x.fillStyle = "#141310"; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = "#c8f31d"; x.fillRect(0, 0, 1080, 26);
+    x.fillStyle = "#f4f1e6"; x.font = "900 54px sans-serif";
+    x.fillText("AI 픽 리그", 72, 130);
+    x.font = "700 30px sans-serif"; x.fillStyle = "#b9b39c";
+    x.fillText(state.data.weekLabel + " · 4주 추세 정산 · " + gradeOf(r) + "등급 " + a.style, 72, 185);
+    x.fillStyle = r >= 0 ? "#c8f31d" : "#ff7a6e";
+    x.font = "900 118px sans-serif";
+    x.fillText(fmt(asset), 72, 360);
+    x.font = "900 44px sans-serif"; x.fillStyle = "#f4f1e6";
+    x.fillText((r >= 0 ? "+" : "−") + fmt(Math.abs(asset - CAPITAL)) + " 코인 (" + pct(r) + ")", 72, 435);
+    var y = 560;
+    state.picks.forEach(function (id) {
+      var b = brand(id), br = trendReturn(b);
+      x.strokeStyle = "#3a382e"; x.beginPath(); x.moveTo(72, y - 44); x.lineTo(1008, y - 44); x.stroke();
+      x.fillStyle = "#f4f1e6"; x.font = "900 42px sans-serif";
+      x.fillText(b.name, 72, y);
+      x.font = "700 30px sans-serif"; x.fillStyle = "#b9b39c";
+      x.fillText(b.category + " " + b.rank + "위 · " + state.weights[id] + "% · " + riskGrade(b).label, 72, y + 44);
+      x.fillStyle = br >= 0 ? "#c8f31d" : "#ff7a6e";
+      x.font = "900 46px sans-serif"; x.textAlign = "right";
+      x.fillText(pct(br), 1008, y + 8); x.textAlign = "left";
+      y += 128;
+    });
+    x.fillStyle = "#b9b39c"; x.font = "700 28px sans-serif";
+    x.fillText("출처: GenRank.com", 72, 1280);
+    return c;
+  }
+
+  /* ---------- 친구 리그 초대 링크 ---------- */
+  function encodeLeague() {
+    var payload = {
+      n: "도전자",
+      p: state.picks,
+      w: state.picks.map(function (id) { return state.weights[id]; })
+    };
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return location.origin + location.pathname + "#league=" + b64;
+  }
+  function decodeLeague() {
+    var m = location.hash.match(/#league=([A-Za-z0-9\-_]+)/);
+    if (!m) return null;
+    try {
+      var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      var weights = {};
+      payload.p.forEach(function (id, i) { weights[id] = payload.w[i]; });
+      return { name: payload.n || "상대", picks: payload.p, weights: weights };
+    } catch (e) { return null; }
+  }
+
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+      toast(doneMsg);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("settleBtn").addEventListener("click", function () {
+    $("settleSection").scrollIntoView({ behavior: "smooth" });
+  });
+  $("equalBtn").addEventListener("click", function () { equalize(); renderSettle(); });
+  $("searchInput").addEventListener("input", function (e) {
+    state.query = e.target.value; renderBrands();
+  });
+  $("sortSelect").addEventListener("change", function (e) {
+    state.sort = e.target.value; renderBrands();
+  });
+  $("cardBtn").addEventListener("click", function () {
+    var sum = state.picks.reduce(function (s, id) { return s + state.weights[id]; }, 0);
+    if (sum !== 100) { toast("배분 합계를 100%로 맞춘 뒤 저장해라."); return; }
+    var a = document.createElement("a");
+    a.download = "ai-pick-league-result.png";
+    a.href = drawCard().toDataURL("image/png");
+    a.click();
+    toast("결과 카드를 저장했다.");
+  });
+  $("leagueBtn").addEventListener("click", function () {
+    var sum = state.picks.reduce(function (s, id) { return s + state.weights[id]; }, 0);
+    if (sum !== 100) { toast("배분 합계를 100%로 맞춘 뒤 초대해라."); return; }
+    var url = encodeLeague();
+    var box = $("leagueBox");
+    box.hidden = false;
+    box.textContent = "이 링크를 친구에게 보내라. 친구가 같은 주 픽을 고르면 네 자산과 바로 비교된다. " + url;
+    if (navigator.share) {
+      navigator.share({ title: "AI 픽 리그", text: "내 AI 픽 이길 수 있어?", url: url })
+        .catch(function () { copyText(url, "초대 링크를 복사했다."); });
+    } else {
+      copyText(url, "초대 링크를 복사했다.");
+    }
+  });
+  $("predictBtn").addEventListener("click", lockPrediction);
+
+  /* ---------- 시작 ---------- */
+  window.DataAdapter.load().then(function (data) {
+    state.data = data;
+    $("weekBadge").textContent = data.weekLabel;
+    $("statBrands").textContent = data.brands.length;
+    $("dataNote").textContent = data.fallbackReason ||
+      (data.isSample
+        ? "지금 화면은 시연용 샘플 데이터다. 실제 순위·점수는 GenRank 주간 스냅샷이 반영되면 표시된다."
+        : "GenRank 주간 측정 데이터로 정산한다.");
+    settlePredictionIfDue();
+    state.challenger = decodeLeague();
+    if (state.challenger) {
+      var names = state.challenger.picks.map(function (id) {
+        var b = brand(id); return b ? b.name : id;
+      }).join(", ");
+      var banner = $("challengeBanner");
+      banner.hidden = false;
+      banner.innerHTML = "<strong>리그 도전장이 도착했다.</strong> 상대 픽: " + esc(names) +
+        ". 브랜드 5개를 골라 정산하면 승패가 바로 갈린다.";
+    }
+    renderTicker(); renderTabs(); renderBrands(); renderRoster();
+    renderMissions(); renderBadges(); renderPrediction();
+  }).catch(function (err) {
+    $("weekBadge").textContent = "데이터 로드 실패";
+    $("brandList").innerHTML =
+      '<p class="empty-note">데이터를 불러오지 못했다. 새로고침해 보거나 잠시 뒤 다시 와라.</p>';
+    console.error(err);
+  });
+})();

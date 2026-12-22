@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 픽 리그 — AI가 추천하는 브랜드로 겨루는 드래프트 게임</title>
+<meta name="description" content="매주 AI 추천 순위가 바뀌는 브랜드 5개를 골라 가상 코인 100만 개를 걸고, 4주 추세로 자산 변동을 겨루는 게임.">
+<meta property="og:title" content="AI 픽 리그">
+<meta property="og:description" content="AI가 요즘 뭘 추천하는지, 맞히면 자산이 오른다. 브랜드 5개 드래프트 게임.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c8f31d'/%3E%3Ctext x='50' y='72' font-size='64' font-weight='900' text-anchor='middle' font-family='sans-serif'%3E5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<header class="topbar">
+  <div class="logo">AI 픽 리그<span class="logo-dot">.</span></div>
+  <div class="week-badge" id="weekBadge">측정 주 불러오는 중</div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="hero-kicker">AI 추천 순위 드래프트 게임</p>
+    <h1>AI가 요즘<br>뭘 추천하는지<br><span class="hl">맞히면 오른다.</span></h1>
+    <p class="hero-sub">가상 코인 <strong>1,000,000</strong>개로 브랜드 <strong>5개</strong>를 골라라.
+    지난 4주 동안 AI 추천 점수가 얼마나 움직였는지로, 그때 샀으면 지금 얼마인지 바로 계산된다.</p>
+    <div class="hero-stats">
+      <div><span class="hs-num" id="statBrands">–</span><span class="hs-label">드래프트 가능 브랜드</span></div>
+      <div><span class="hs-num">5</span><span class="hs-label">골라야 할 픽</span></div>
+      <div><span class="hs-num">4주</span><span class="hs-label">추세 정산 기간</span></div>
+    </div>
+  </section>
+
+  <div class="challenge-banner" id="challengeBanner" hidden></div>
+
+  <section class="draft" id="draftSection">
+    <div class="section-head">
+      <h2><span class="step-no">1</span> 브랜드 5개 드래프트</h2>
+      <p>가격은 현재 AI 추천 점수로 정해진다. 순위가 오르는 중인지, 꺾이는 중인지 보고 골라라.</p>
+    </div>
+    <nav class="cat-tabs" id="catTabs" aria-label="카테고리"></nav>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="브랜드 검색 (전체 카테고리)" aria-label="브랜드 검색">
+      <select id="sortSelect" aria-label="정렬">
+        <option value="rank">순위순</option>
+        <option value="return">4주 상승률순</option>
+        <option value="momentum">최근 1주 모멘텀순</option>
+        <option value="volatility">변동성순</option>
+        <option value="score">점수순</option>
+      </select>
+    </div>
+    <div class="brand-list" id="brandList"></div>
+    <p class="empty-note" id="emptyNote" hidden>이 카테고리에는 지금 고를 수 있는 브랜드가 없다.</p>
+  </section>
+
+  <section class="settle" id="settleSection" hidden>
+    <div class="section-head">
+      <h2><span class="step-no">2</span> 코인 배분하고 정산</h2>
+      <p>확신 있는 픽에 더 걸어라. 배분 합계는 100%여야 정산된다.</p>
+    </div>
+    <div class="alloc-list" id="allocList"></div>
+    <div class="alloc-foot">
+      <span id="allocSum">합계 100%</span>
+      <button class="btn-ghost" id="equalBtn" type="button">균등 배분</button>
+    </div>
+
+    <div class="result" id="resultBox">
+      <p class="result-kicker">4주 전 샀으면 지금</p>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-asset" id="resultAsset">1,000,000</div>
+      <div class="result-delta" id="resultDelta">±0 코인 (0.0%)</div>
+      <div class="portfolio-analysis" id="portfolioAnalysis"></div>
+      <div class="result-picks" id="resultPicks"></div>
+      <p class="result-verdict" id="resultVerdict"></p>
+    </div>
+
+    <div class="share-row">
+      <button class="btn-primary" id="cardBtn" type="button">결과 카드 이미지 저장</button>
+      <button class="btn-dark" id="leagueBtn" type="button">친구 리그 초대 링크 복사</button>
+      <button class="btn-ghost btn-predict" id="predictBtn" type="button">다음 주 예측으로 잠그기</button>
+    </div>
+    <div class="league-box" id="leagueBox" hidden></div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <section class="missions">
+    <div class="section-head">
+      <h2><span class="step-no">3</span> 위클리 챌린지</h2>
+      <p>이번 주 측정에서 조건을 채우면 달성으로 기록된다. 픽을 고르면 실시간으로 판정한다.</p>
+    </div>
+    <div class="mission-list" id="missionList"></div>
+  </section>
+
+  <section class="records">
+    <div class="section-head">
+      <h2><span class="step-no">4</span> 내 기록</h2>
+      <p>업적 배지와 다음 주 예측은 이 브라우저에 저장된다.</p>
+    </div>
+    <h3 class="records-sub">업적 배지</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <h3 class="records-sub">다음 주 예측</h3>
+    <div class="prediction-box" id="predictionBox"></div>
+    <div class="prediction-history" id="predictionHistory"></div>
+  </section>
+
+  <section class="how">
+    <h2>매주 일요일, 순위가 다시 매겨진다</h2>
+    <ol>
+      <li><strong>드래프트</strong> — 카테고리를 넘나들며 브랜드 5개를 고른다. 모멘텀·변동성·스트릭을 보고 골라라.</li>
+      <li><strong>배분</strong> — 가상 코인 100만 개를 확신 순으로 나눠 건다.</li>
+      <li><strong>정산</strong> — AI 추천 점수 변동만큼 자산이 오르내린다. 친구와 같은 주 픽으로 겨룬다.</li>
+      <li><strong>예측</strong> — 픽을 잠가 두면 다음 주 측정에서 진짜로 정산된다.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>순위·점수 데이터 <a href="https://www.genrank.com" target="_blank" rel="noopener">출처: GenRank.com</a></p>
+  <p class="foot-note" id="dataNote"></p>
+</footer>
+
+<div class="roster-bar" id="rosterBar">
+  <div class="roster-slots" id="rosterSlots"></div>
+  <button class="btn-primary" id="settleBtn" type="button" disabled>5개 고르면 정산 가능</button>
+</div>
+
+<script src="sample-data.js"></script>
+<script src="api-adapter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
