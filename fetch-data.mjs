@@ -24,7 +24,7 @@ const API_BASE = (process.env.GENRANK_API_BASE || "https://www.genrank.com/api/v
 const API_KEY = process.env.GENRANK_API_KEY;
 const DELAY_MS = Number(process.env.FETCH_DELAY_MS ?? 6500);
 const OUT = process.env.DATA_OUT ||
-  join(dirname(fileURLToPath(import.meta.url)), "..", "data.json");
+  join(process.cwd(), "data.json");
 
 const CATEGORY_COUNT = 9;      // 게임에 쓸 카테고리 수
 const BRANDS_PER_CATEGORY = 10; // 카테고리당 상위 브랜드 수
