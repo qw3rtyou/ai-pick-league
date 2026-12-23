@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 픽 리그 — AI가 추천하는 브랜드로 겨루는 드래프트 게임</title>
-<meta name="description" content="매주 AI 추천 순위가 바뀌는 브랜드 5개를 골라 가상 코인 100만 개를 걸고, 4주 추세로 자산 변동을 겨루는 게임.">
+<meta name="description" content="월요일 아침, 새 AI 추천 순위가 나온 날 친구들과 겨루는 3분 게임. 브랜드 5개를 골라 AI가 직접 고른 픽과 승패를 가른다.">
 <meta property="og:title" content="AI 픽 리그">
-<meta property="og:description" content="AI가 요즘 뭘 추천하는지, 맞히면 자산이 오른다. 브랜드 5개 드래프트 게임.">
+<meta property="og:description" content="AI 취향 맞히면 AI를 이긴다. 월요일 아침 3분, 브랜드 5개 드래프트로 AI 픽과 대결하는 게임.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qw3rtyou.github.io/ai-pick-league/">
 <meta property="og:image" content="https://qw3rtyou.github.io/ai-pick-league/og.png">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="AI 픽 리그 — AI가 추천하는 브랜드로 겨루는 드래프트 게임">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 픽 리그">
-<meta name="twitter:description" content="AI가 요즘 뭘 추천하는지, 맞히면 자산이 오른다. 브랜드 5개 드래프트 게임.">
+<meta name="twitter:description" content="AI 취향 맞히면 AI를 이긴다. 월요일 아침 3분, 브랜드 5개 드래프트로 AI 픽과 대결하는 게임.">
 <meta name="twitter:image" content="https://qw3rtyou.github.io/ai-pick-league/og.png">
 <link rel="canonical" href="https://qw3rtyou.github.io/ai-pick-league/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c8f31d'/%3E%3Ctext x='50' y='72' font-size='64' font-weight='900' text-anchor='middle' font-family='sans-serif'%3E5%3C/text%3E%3C/svg%3E">
@@ -32,37 +32,28 @@
 
 <main>
   <section class="hero">
-    <p class="hero-kicker">AI 추천 순위 드래프트 게임</p>
-    <h1>AI가 요즘<br>뭘 추천하는지<br><span class="hl">맞히면 오른다.</span></h1>
-    <p class="hero-sub">가상 코인 <strong>1,000,000</strong>개로 브랜드 <strong>5개</strong>를 골라라.
-    지난 4주 동안 AI 추천 점수가 얼마나 움직였는지로, 그때 샀으면 지금 얼마인지 바로 계산된다.</p>
+    <p class="hero-kicker">월요일 아침 · 새 AI 추천 순위가 나온 날</p>
+    <h1>AI 취향 맞히면<br><span class="hl">AI를 이긴다.</span></h1>
+    <p class="hero-scene"><strong>월요일 아침, 이번 주 AI 추천 순위가 바뀐 날.</strong> 친구들과 누가 AI 취향을 잘 맞히는지 겨루는 3분 게임이다.</p>
+    <p class="hero-sub">브랜드 <strong>5개</strong>를 골라 가상 코인 <strong>100만 개</strong>를 걸어라. 지난 4주 추세로 정산하고, <strong>AI가 직접 고른 픽</strong>과 나란히 승패를 가른다.</p>
+    
     <div class="hero-stats">
       <div><span class="hs-num" id="statBrands">90</span><span class="hs-label">드래프트 가능 브랜드</span></div>
       <div><span class="hs-num">5</span><span class="hs-label">골라야 할 픽</span></div>
-      <div><span class="hs-num">4주</span><span class="hs-label">추세 정산 기간</span></div>
+      <div><span class="hs-num">3분</span><span class="hs-label">한 판 소요 시간</span></div>
+      <div><span class="hs-num">VS AI</span><span class="hs-label">정산에서 AI와 대결</span></div>
     </div>
     <div class="return-strip" id="returnStrip">
       <strong>다음 측정 반영: 2026-12-28(월) 새벽</strong>
-      <span>매주 일요일 새 순위가 매겨지고 월요일 새벽에 이 게임에 반영된다. 지금 픽을 잠가 두면 다음 측정에서 진짜로 정산된다 — 다시 올 이유가 생긴다.</span>
+      <span>지금 픽을 잠가 두면 다음 측정에서 진짜로 정산된다.</span>
     </div>
   </section>
 
-  <section class="insights" id="insightsSection" aria-label="이번 주 발견">
-    <div class="section-head">
-      <h2><span class="step-no">!</span> 이번 주 발견</h2>
-      <p>순위표만 봐서는 안 보이는 사실 4가지. 2026-12-20 주 측정 브랜드 90개의 점수·추세에서 직접 계산했다. 근거는 각 카드의 GenRank 원본 링크에서 확인할 수 있다.</p>
-    </div>
-    <div class="insight-grid" id="insightGrid"><article class="insight-card"><p class="insight-tag">숨은 사실 1 · 최대 상승</p><h3>코믹월드, 4주 만에 +84.6%</h3><p class="insight-body">게임 이벤트 9위인데 점수는 20.8에서 38.4로 뛰었다. 상위권이 아니라 9위에서 나온 이번 주 최대 상승이라, 순위만 보면 놓치는 픽이다.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="events-gaming:4cf25300-42ac-4f99-b152-e5700f70391e">코믹월드 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/events-gaming" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 2 · 순위 역전</p><h3>Arijit Singh, 한 주 만에 17위 → 10위</h3><p class="insight-body">음악 아티스트에서 가장 크게 계단을 오른 브랜드다. 점수 166.4 → 183.8, 4주 수익률 +22.2%. 지난주 순위표에는 없던 이름이 드래프트 풀에 들어왔다.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="content-music:b8a63476-6276-4ce7-8a51-a4f9b68bac62">Arijit Singh 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/content-music" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 3 · 카테고리 온도차</p><h3>게임 이벤트 평균 +34.0% vs 자동차 서비스 +0.1%</h3><p class="insight-body">같은 4주인데 게임 이벤트 상위 10개 평균 수익률은 +34.0%, 자동차 서비스는 +0.1%에 그쳤다. 어느 카테고리에서 고르느냐가 브랜드 선택만큼 결과를 갈랐다.</p><p class="insight-foot"><a class="source-link" href="https://www.genrank.com/ko-kr/c/events-gaming" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 4 · 독점 격차</p><h3>패션 및 의류 1위는 10위의 4.19배</h3><p class="insight-body">유니클로 1145.6점 대 탑텐 273.6점. 반대로 영화 및 시네마는 1·10위 격차가 1.87배로 가장 좁아 역전이 잦은 판이다.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="products-fashion:47b65312-286a-45b9-9923-3ffcb93e0934">유니클로 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/products-fashion" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article></div>
-  </section>
-  <a class="challenge-strip" id="challengeStrip" href="#missions">
-    <strong>이번 주 챌린지 3개</strong><span id="challengeStripText">역발상 · 분산 · 안정 챌린지가 열려 있다. 픽을 고르면 실시간으로 달성 여부가 판정된다.</span><span class="challenge-strip-go">챌린지 보기 ↓</span>
-  </a>
-  <div class="challenge-banner" id="challengeBanner" hidden></div>
 
   <section class="draft" id="draftSection">
     <div class="section-head">
       <h2><span class="step-no">1</span> 브랜드 5개 드래프트</h2>
-      <p>가격은 현재 AI 추천 점수로 정해진다. 순위가 오르는 중인지, 꺾이는 중인지 보고 골라라.</p>
+      <p>지금 바로 5개를 눌러 골라라. 정산하면 AI가 고른 픽과 승패가 갈린다.</p>
     </div>
     <nav class="cat-tabs" id="catTabs" aria-label="카테고리"><a class="cat-tab active" href="index.html" data-cat="전체">전체</a><a class="cat-tab" href="category/content-film.html" data-cat="영화 및 시네마">영화 및 시네마</a><a class="cat-tab" href="category/content-music.html" data-cat="음악 아티스트">음악 아티스트</a><a class="cat-tab" href="category/places-travel.html" data-cat="여행지 및 관광">여행지 및 관광</a><a class="cat-tab" href="category/products-fashion.html" data-cat="패션 및 의류">패션 및 의류</a><a class="cat-tab" href="category/services-auto.html" data-cat="자동차 서비스">자동차 서비스</a><a class="cat-tab" href="category/software-ecommerce.html" data-cat="이커머스 및 쇼핑">이커머스 및 쇼핑</a><a class="cat-tab" href="category/events-gaming.html" data-cat="게임 이벤트">게임 이벤트</a><a class="cat-tab" href="category/content-film-korean.html" data-cat="한국 영화">한국 영화</a><a class="cat-tab" href="category/places-accommodations.html" data-cat="호텔 및 숙박">호텔 및 숙박</a></nav>
     <div class="toolbar">
@@ -172,6 +163,18 @@
     <p class="empty-note" id="emptyNote" hidden>이 카테고리에는 지금 고를 수 있는 브랜드가 없다.</p>
   </section>
 
+  <section class="insights" id="insightsSection" aria-label="이번 주 발견">
+    <div class="section-head">
+      <h2><span class="step-no">!</span> 이번 주 발견</h2>
+      <p>순위표만 봐서는 안 보이는 사실 4가지와, 그래서 뭘 골라야 하는지까지. 근거는 각 카드의 GenRank 원본 링크에서 확인할 수 있다.</p>
+    </div>
+    <div class="insight-grid" id="insightGrid"><article class="insight-card"><p class="insight-tag">숨은 사실 1 · 최대 상승</p><h3>코믹월드, 4주 만에 +84.6%</h3><p class="insight-body">게임 이벤트 9위인데 점수는 20.8에서 38.4로 뛰었다. 상위권이 아니라 9위에서 나온 이번 주 최대 상승이라, 순위만 보면 놓치는 픽이다.</p><p class="insight-take">그래서: 순위가 낮아도 점수가 뛰는 종목이 수익률 1등이다. 드래프트에서 순위보다 4주 상승률을 먼저 봐라.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="events-gaming:4cf25300-42ac-4f99-b152-e5700f70391e">코믹월드 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/events-gaming" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 2 · 순위 역전</p><h3>Arijit Singh, 한 주 만에 17위 → 10위</h3><p class="insight-body">음악 아티스트에서 가장 크게 계단을 오른 브랜드다. 점수 166.4 → 183.8, 4주 수익률 +22.2%. 지난주 순위표에는 없던 이름이 드래프트 풀에 들어왔다.</p><p class="insight-take">그래서: 새로 진입한 종목은 모멘텀이 살아 있을 때가 많다. 한 자리만 비워서 이런 역전 픽에 걸어봐라.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="content-music:b8a63476-6276-4ce7-8a51-a4f9b68bac62">Arijit Singh 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/content-music" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 3 · 카테고리 온도차</p><h3>게임 이벤트 평균 +34.0% vs 자동차 서비스 +0.1%</h3><p class="insight-body">같은 4주인데 게임 이벤트 상위 10개 평균 수익률은 +34.0%, 자동차 서비스는 +0.1%에 그쳤다. 어느 카테고리에서 고르느냐가 브랜드 선택만큼 결과를 갈랐다.</p><p class="insight-take">그래서: 뜨거운 카테고리에서 3개, 식은 카테고리에서 2개처럼 섞으면 분산과 수익을 같이 잡을 수 있다.</p><p class="insight-foot"><a class="source-link" href="https://www.genrank.com/ko-kr/c/events-gaming" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article><article class="insight-card"><p class="insight-tag">숨은 사실 4 · 독점 격차</p><h3>패션 및 의류 1위는 10위의 4.19배</h3><p class="insight-body">유니클로 1145.6점 대 탑텐 273.6점. 반대로 영화 및 시네마는 1·10위 격차가 1.87배로 가장 좁아 역전이 잦은 판이다.</p><p class="insight-take">그래서: 격차가 큰 카테고리는 1위가 안전하고, 격차가 좁은 카테고리는 역전 픽의 수익이 크다. 성향대로 골라라.</p><p class="insight-foot"><button type="button" class="insight-pick" data-pick-id="products-fashion:47b65312-286a-45b9-9923-3ffcb93e0934">유니클로 픽에 넣기</button><a class="source-link" href="https://www.genrank.com/ko-kr/c/products-fashion" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article></div>
+  </section>
+  <a class="challenge-strip" id="challengeStrip" href="#missions">
+    <strong>이번 주 챌린지 3개</strong><span id="challengeStripText">역발상 · 분산 · 안정 챌린지가 열려 있다. 픽을 고르면 실시간으로 달성 여부가 판정된다.</span><span class="challenge-strip-go">챌린지 보기 ↓</span>
+  </a>
+  <div class="challenge-banner" id="challengeBanner" hidden></div>
+
   <section class="settle" id="settleSection" hidden>
     <div class="section-head">
       <h2><span class="step-no">2</span> 코인 배분하고 정산</h2>
@@ -190,6 +193,7 @@
       <div class="result-delta" id="resultDelta">±0 코인 (0.0%)</div>
       <div class="portfolio-analysis" id="portfolioAnalysis"></div>
       <div class="result-picks" id="resultPicks"></div>
+      <div class="duel" id="duelBox"></div>
       <p class="result-verdict" id="resultVerdict"></p>
     </div>
 
@@ -221,7 +225,7 @@
       <p>업적 배지와 다음 주 예측은 이 브라우저에 저장된다.</p>
     </div>
     <h3 class="records-sub">업적 배지</h3>
-    <div class="badge-grid" id="badgeGrid"><div class="badge"><b>첫 정산</b><span>처음으로 포트폴리오 정산하기</span></div><div class="badge"><b>+30% 달성</b><span>한 번의 정산에서 +30% 넘기기</span></div><div class="badge"><b>S등급</b><span>정산 등급 S 받기</span></div><div class="badge"><b>역배 픽 성공</b><span>카테고리 7위 이하 종목이 +15% 이상 오르기</span></div><div class="badge"><b>분산왕</b><span>카테고리 5개 전부 다르게 골라 수익 내기</span></div><div class="badge"><b>집중왕</b><span>한 종목에 50% 이상 걸고 수익 내기</span></div><div class="badge"><b>역발상왕</b><span>하락 종목 3개 이상 포함하고 수익 내기</span></div><div class="badge"><b>예언자</b><span>다음 주 예측 정산에서 수익 내기</span></div></div>
+    <div class="badge-grid" id="badgeGrid"><div class="badge"><b>첫 정산</b><span>처음으로 포트폴리오 정산하기</span></div><div class="badge"><b>+30% 달성</b><span>한 번의 정산에서 +30% 넘기기</span></div><div class="badge"><b>S등급</b><span>정산 등급 S 받기</span></div><div class="badge"><b>역배 픽 성공</b><span>카테고리 7위 이하 종목이 +15% 이상 오르기</span></div><div class="badge"><b>분산왕</b><span>카테고리 5개 전부 다르게 골라 수익 내기</span></div><div class="badge"><b>집중왕</b><span>한 종목에 50% 이상 걸고 수익 내기</span></div><div class="badge"><b>역발상왕</b><span>하락 종목 3개 이상 포함하고 수익 내기</span></div><div class="badge"><b>AI 격파</b><span>정산에서 AI가 고른 픽보다 높은 수익 내기</span></div><div class="badge"><b>예언자</b><span>다음 주 예측 정산에서 수익 내기</span></div></div>
     <h3 class="records-sub">다음 주 예측</h3>
     <div class="prediction-box" id="predictionBox">픽 5개를 고르고 정산 화면에서 <b>다음 주 예측으로 잠그기</b>를 누르면, 다음 주 측정 점수로 진짜 정산된다.</div>
     <div class="prediction-history" id="predictionHistory"></div>
@@ -232,7 +236,7 @@
     <ol>
       <li><strong>드래프트</strong> — 카테고리를 넘나들며 브랜드 5개를 고른다. 모멘텀·변동성·스트릭을 보고 골라라.</li>
       <li><strong>배분</strong> — 가상 코인 100만 개를 확신 순으로 나눠 건다.</li>
-      <li><strong>정산</strong> — AI 추천 점수 변동만큼 자산이 오르내린다. 친구와 같은 주 픽으로 겨룬다.</li>
+      <li><strong>정산</strong> — AI 추천 점수 변동만큼 자산이 오르내리고, AI가 직접 고른 픽과 대결 결과가 나온다. 친구와도 같은 주 픽으로 겨룬다.</li>
       <li><strong>예측</strong> — 픽을 잠가 두면 다음 주 측정에서 진짜로 정산된다.</li>
     </ol>
   </section>

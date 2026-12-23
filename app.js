@@ -332,6 +332,21 @@
     if (r >= 0) return "B";
     return "C";
   }
+  /* ---------- AI 대결: AI가 직접 고른 픽 ---------- */
+  function aiDuel() {
+    // AI 픽: 최근 1주 모멘텀이 가장 강한 종목을 카테고리당 1개씩, 균등 배분.
+    var sorted = state.data.brands.slice().sort(function (a, b) {
+      return momentum1w(b) - momentum1w(a);
+    });
+    var seen = {}, picks = [];
+    sorted.forEach(function (b) {
+      if (picks.length < PICK_COUNT && !seen[b.category]) {
+        seen[b.category] = true; picks.push(b);
+      }
+    });
+    var ret = picks.reduce(function (sum, b) { return sum + trendReturn(b); }, 0) / picks.length;
+    return { picks: picks, ret: ret, asset: CAPITAL * (1 + ret) };
+  }
   var VERDICTS = {
     S: ["AI 추천 흐름을 제대로 읽었다. 이 픽, 다음 주에도 들고 갈 만하다.",
         "드래프트 만점이다. 오르는 계단만 골라 탔다."],
@@ -381,6 +396,8 @@
       } },
     { id: "contrarian", name: "역발상왕", desc: "하락 종목 3개 이상 포함하고 수익 내기",
       test: function (a, r) { return a.fallers >= 3 && r > 0; } },
+    { id: "aiwin", name: "AI 격파", desc: "정산에서 AI가 고른 픽보다 높은 수익 내기",
+      test: function (a, r) { return r > aiDuel().ret; } },
     { id: "predictor", name: "예언자", desc: "다음 주 예측 정산에서 수익 내기",
       test: function () {
         return store.predictionHistory.some(function (h) { return h.return > 0; });
@@ -400,11 +417,12 @@
       ? b.sourceUrl
       : "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(b.categoryKey || "");
   }
-  function insightCard(tag, title, body, b, catName) {
+  function insightCard(tag, title, body, take, b, catName) {
     var link = b ? sourceOf(b)
       : "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(categoryKeyOf(catName));
     return '<article class="insight-card"><p class="insight-tag">' + esc(tag) + "</p><h3>" +
-      esc(title) + '</h3><p class="insight-body">' + esc(body) + '</p><p class="insight-foot">' +
+      esc(title) + '</h3><p class="insight-body">' + esc(body) +
+      '</p><p class="insight-take">' + esc(take) + '</p><p class="insight-foot">' +
       (b ? '<button type="button" class="insight-pick" data-pick-id="' + esc(b.id) + '">' +
         esc(b.name) + " 픽에 넣기</button>" : "") +
       '<a class="source-link" href="' + esc(link) +
@@ -437,21 +455,25 @@
       insightCard("숨은 사실 1 · 최대 상승",
         rise.name + ", 4주 만에 " + pct(trendReturn(rise)),
         rise.category + " " + rise.rank + "위인데 점수는 " + rise.trend[0] + "에서 " + rise.score +
-        "로 뛰었다. 상위권이 아니라 " + rise.rank + "위에서 나온 이번 주 최대 상승이라, 순위만 보면 놓치는 픽이다.", rise) +
+        "로 뛰었다. 상위권이 아니라 " + rise.rank + "위에서 나온 이번 주 최대 상승이라, 순위만 보면 놓치는 픽이다.",
+        "그래서: 순위가 낮아도 점수가 뛰는 종목이 수익률 1등이다. 드래프트에서 순위보다 4주 상승률을 먼저 봐라.", rise) +
       insightCard("숨은 사실 2 · 순위 역전",
         jump.name + ", 한 주 만에 " + jump.prevRank + "위 → " + jump.rank + "위",
         jump.category + "에서 가장 크게 계단을 오른 브랜드다. 점수 " + jump.trend[2] + " → " + jump.score +
-        ", 4주 수익률 " + pct(trendReturn(jump)) + ". 지난주 순위표에는 없던 이름이 드래프트 풀에 들어왔다.", jump) +
+        ", 4주 수익률 " + pct(trendReturn(jump)) + ". 지난주 순위표에는 없던 이름이 드래프트 풀에 들어왔다.",
+        "그래서: 새로 진입한 종목은 모멘텀이 살아 있을 때가 많다. 한 자리만 비워서 이런 역전 픽에 걸어봐라.", jump) +
       insightCard("숨은 사실 3 · 카테고리 온도차",
         hot + " 평균 " + pct(avgRet(hot)) + " vs " + cold + " " + pct(avgRet(cold)),
         "같은 4주인데 " + hot + " 상위 10개 평균 수익률은 " + pct(avgRet(hot)) + ", " + cold + "는 " +
-        pct(avgRet(cold)) + "에 그쳤다. 어느 카테고리에서 고르느냐가 브랜드 선택만큼 결과를 갈랐다.", null, hot) +
+        pct(avgRet(cold)) + "에 그쳤다. 어느 카테고리에서 고르느냐가 브랜드 선택만큼 결과를 갈랐다.",
+        "그래서: 뜨거운 카테고리에서 3개, 식은 카테고리에서 2개처럼 섞으면 분산과 수익을 같이 잡을 수 있다.", null, hot) +
       insightCard("숨은 사실 4 · 독점 격차",
         wide + " 1위는 10위의 " + gap(wide).toFixed(2) + "배",
         wideSorted[0].name + " " + wideSorted[0].score + "점 대 " +
         wideSorted[wideSorted.length - 1].name + " " + wideSorted[wideSorted.length - 1].score +
         "점. 반대로 " + narrow + "는 1·10위 격차가 " + gap(narrow).toFixed(2) +
-        "배로 가장 좁아 역전이 잦은 판이다.", wideSorted[0]);
+        "배로 가장 좁아 역전이 잦은 판이다.",
+        "그래서: 격차가 큰 카테고리는 1위가 안전하고, 격차가 좁은 카테고리는 역전 픽의 수익이 크다. 성향대로 골라라.", wideSorted[0]);
     Array.prototype.forEach.call(grid.querySelectorAll("[data-pick-id]"), function (btn) {
       btn.addEventListener("click", function () {
         togglePick(btn.getAttribute("data-pick-id"));
@@ -594,6 +616,7 @@
       $("resultDelta").textContent = "배분 합계를 100%로 맞춰라";
       $("portfolioAnalysis").innerHTML = "";
       $("resultPicks").innerHTML = ""; $("resultVerdict").textContent = "";
+      if ($("duelBox")) $("duelBox").innerHTML = "";
       renderMissions();
       return;
     }
@@ -616,12 +639,34 @@
         state.weights[id] + "% 배분 · " + riskGrade(b).label + "</span>" +
         '<span class="rp-ret ' + (br >= 0 ? "up" : "down") + '">' + pct(br) + "</span></div>";
     }).join("");
+    var duel = aiDuel();
+    var duelWin = r > duel.ret, duelDraw = Math.abs(r - duel.ret) < 0.00005;
+    if ($("duelBox")) {
+      $("duelBox").innerHTML =
+        '<p class="duel-title">AI 대결 — AI가 직접 고른 픽과 승패</p>' +
+        '<div class="duel-vs">' +
+        '<div class="duel-side' + (duelWin ? " win" : "") + '"><span>내 픽</span><b>' + pct(r) +
+        '</b><small>' + fmt(asset) + ' 코인</small></div>' +
+        '<div class="duel-mid">' + (duelDraw ? "무승부" : duelWin ? "내 승리" : "AI 승리") + '</div>' +
+        '<div class="duel-side' + (!duelWin && !duelDraw ? " win" : "") + '"><span>AI 픽</span><b>' +
+        pct(duel.ret) + '</b><small>' + fmt(duel.asset) + ' 코인</small></div></div>' +
+        '<p class="duel-picks">AI 픽(최근 1주 모멘텀 상위, 카테고리당 1개·균등 배분): ' +
+        duel.picks.map(function (b) {
+          return esc(b.name) + " " + pct(trendReturn(b));
+        }).join(" · ") + "</p>" +
+        '<p class="duel-note">' + (duelWin
+          ? "AI의 모멘텀 추종을 이겼다. 다음 주에도 AI 취향을 읽을 수 있는지 예측을 잠가봐라."
+          : duelDraw ? "AI와 정확히 비겼다. 배분 하나만 바꿔도 승패가 갈린다."
+          : "이번엔 AI의 모멘텀 추종이 앞섰다. AI 픽 중 하나를 내 로스터에 넣어 재대결해라.") + "</p>";
+    }
     var v = verdict(r);
     if (state.challenger) {
       var cr = portfolioReturn(state.challenger.picks, state.challenger.weights);
       v += " 상대(" + state.challenger.name + ")는 " + pct(cr) + " — " +
         (r > cr ? "네 승리다." : r < cr ? "상대 승리. 픽을 바꿔 재대결해라." : "무승부다.");
     }
+    v += duelDraw ? " AI 대결은 무승부." :
+      duelWin ? " AI 대결 승리 — AI 격파다." : " AI 대결 패배.";
     $("resultVerdict").textContent = v;
     recordProgress();
   }
@@ -735,8 +780,13 @@
       x.fillText(pct(br), 1008, y + 8); x.textAlign = "left";
       y += 128;
     });
+    var duel2 = aiDuel();
+    x.fillStyle = r > duel2.ret ? "#c8f31d" : "#ff7a6e";
+    x.font = "900 34px sans-serif";
+    x.fillText("AI 대결 " + pct(r) + " vs AI " + pct(duel2.ret) +
+      (r > duel2.ret ? " — 내 승리" : " — AI 승리"), 72, 1242);
     x.fillStyle = "#b9b39c"; x.font = "700 28px sans-serif";
-    x.fillText("출처: GenRank.com", 72, 1280);
+    x.fillText("출처: GenRank.com", 72, 1296);
     return c;
   }
 
