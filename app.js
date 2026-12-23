@@ -1,8 +1,11 @@
 (function () {
   "use strict";
   var PICK_COUNT = 5, CAPITAL = 1000000;
+  var BASE = location.pathname.indexOf("/category/") !== -1 ? "../" : "";
   var state = {
-    data: null, category: "전체", query: "", sort: "rank",
+    data: null,
+    category: (document.body && document.body.getAttribute("data-category")) || "전체",
+    query: "", sort: "rank",
     picks: [],            // brand id 배열 (선택 순서)
     weights: {},          // id -> 배분 %
     challenger: null      // 초대 링크로 들어온 상대 포트폴리오
@@ -37,6 +40,20 @@
     }
   }
   window.addEventListener("hashchange", applyHashCategory);
+  function categoryFromPath() {
+    var m = location.pathname.match(/\/category\/([a-z0-9-]+)\.html$/);
+    if (!m || !state.data) return null;
+    var b = state.data.brands.filter(function (x) { return x.categoryKey === m[1]; })[0];
+    return b ? b.category : null;
+  }
+  window.addEventListener("popstate", function () {
+    if (!state.data) return;
+    var c = categoryFromPath() || categoryFromHash() || "전체";
+    if (c !== state.category) {
+      state.category = c; state.query = ""; $("searchInput").value = "";
+      renderTabs(); renderBrands();
+    }
+  });
   function brand(id) {
     return state.data.brands.filter(function (b) { return b.id === id; })[0];
   }
@@ -140,14 +157,19 @@
 
   function renderTabs() {
     $("catTabs").innerHTML = state.data.categories.map(function (c) {
+      var href = c === "전체" ? BASE + "index.html"
+        : BASE + "category/" + categoryKeyOf(c) + ".html";
       return '<a class="cat-tab' + (c === state.category ? " active" : "") +
-        '" href="#/category/' + esc(categoryKeyOf(c)) + '" data-cat="' + esc(c) +
+        '" href="' + esc(href) + '" data-cat="' + esc(c) +
         '"' + (c === state.category ? ' aria-current="true"' : "") + ">" + esc(c) + "</a>";
     }).join("");
     Array.prototype.forEach.call($("catTabs").children, function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
         state.category = btn.getAttribute("data-cat");
         state.query = ""; $("searchInput").value = "";
+        try { history.pushState(null, "", btn.getAttribute("href")); } catch (err) {}
         renderTabs(); renderBrands();
       });
     });
@@ -239,11 +261,31 @@
       state.picks.push(id);
     }
     if (state.picks.length === PICK_COUNT) equalize();
+    persistPicks();
     renderBrands(); renderRoster();
     if (state.picks.length === PICK_COUNT) renderSettle();
     else { $("settleSection").hidden = true; renderMissions(); }
   }
 
+  function persistPicks() {
+    try {
+      sessionStorage.setItem("aiPickLeague.picks",
+        JSON.stringify({ picks: state.picks, weights: state.weights }));
+    } catch (e) {}
+  }
+  function restorePicks() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem("aiPickLeague.picks") || "null");
+      if (!saved || !Array.isArray(saved.picks)) return;
+      state.picks = saved.picks.filter(function (id) { return !!brand(id); })
+        .slice(0, PICK_COUNT);
+      state.weights = {};
+      state.picks.forEach(function (id) {
+        var w = saved.weights && saved.weights[id];
+        state.weights[id] = typeof w === "number" ? w : 100 / PICK_COUNT;
+      });
+    } catch (e) {}
+  }
   function equalize() {
     state.picks.forEach(function (id) { state.weights[id] = 100 / PICK_COUNT; });
   }
@@ -352,6 +394,111 @@
     return { a: portfolioAnalysis(), r: portfolioReturn(state.picks, state.weights) };
   }
 
+  /* ---------- 이번 주 발견: 데이터에서 계산한 숨은 사실 ---------- */
+  function sourceOf(b) {
+    return b.sourceUrl && b.sourceUrl !== "https://www.genrank.com"
+      ? b.sourceUrl
+      : "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(b.categoryKey || "");
+  }
+  function insightCard(tag, title, body, b, catName) {
+    var link = b ? sourceOf(b)
+      : "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(categoryKeyOf(catName));
+    return '<article class="insight-card"><p class="insight-tag">' + esc(tag) + "</p><h3>" +
+      esc(title) + '</h3><p class="insight-body">' + esc(body) + '</p><p class="insight-foot">' +
+      (b ? '<button type="button" class="insight-pick" data-pick-id="' + esc(b.id) + '">' +
+        esc(b.name) + " 픽에 넣기</button>" : "") +
+      '<a class="source-link" href="' + esc(link) +
+      '" target="_blank" rel="noopener">GenRank 원본에서 근거 확인</a></p></article>';
+  }
+  function renderInsights() {
+    var grid = $("insightGrid");
+    if (!grid || !state.data.brands.length) return;
+    var brands = state.data.brands;
+    var rise = brands.slice().sort(function (a, b) { return trendReturn(b) - trendReturn(a); })[0];
+    var jump = brands.slice().sort(function (a, b) {
+      return (b.prevRank - b.rank) - (a.prevRank - a.rank);
+    })[0];
+    var byCat = {};
+    brands.forEach(function (b) { (byCat[b.category] = byCat[b.category] || []).push(b); });
+    var catNames = Object.keys(byCat);
+    function avgRet(c) {
+      return byCat[c].reduce(function (s, b) { return s + trendReturn(b); }, 0) / byCat[c].length;
+    }
+    function gap(c) {
+      var sorted = byCat[c].slice().sort(function (a, b) { return a.rank - b.rank; });
+      return sorted[0].score / sorted[sorted.length - 1].score;
+    }
+    var hot = catNames.slice().sort(function (a, b) { return avgRet(b) - avgRet(a); })[0];
+    var cold = catNames.slice().sort(function (a, b) { return avgRet(a) - avgRet(b); })[0];
+    var wide = catNames.slice().sort(function (a, b) { return gap(b) - gap(a); })[0];
+    var narrow = catNames.slice().sort(function (a, b) { return gap(a) - gap(b); })[0];
+    var wideSorted = byCat[wide].slice().sort(function (a, b) { return a.rank - b.rank; });
+    grid.innerHTML =
+      insightCard("숨은 사실 1 · 최대 상승",
+        rise.name + ", 4주 만에 " + pct(trendReturn(rise)),
+        rise.category + " " + rise.rank + "위인데 점수는 " + rise.trend[0] + "에서 " + rise.score +
+        "로 뛰었다. 상위권이 아니라 " + rise.rank + "위에서 나온 이번 주 최대 상승이라, 순위만 보면 놓치는 픽이다.", rise) +
+      insightCard("숨은 사실 2 · 순위 역전",
+        jump.name + ", 한 주 만에 " + jump.prevRank + "위 → " + jump.rank + "위",
+        jump.category + "에서 가장 크게 계단을 오른 브랜드다. 점수 " + jump.trend[2] + " → " + jump.score +
+        ", 4주 수익률 " + pct(trendReturn(jump)) + ". 지난주 순위표에는 없던 이름이 드래프트 풀에 들어왔다.", jump) +
+      insightCard("숨은 사실 3 · 카테고리 온도차",
+        hot + " 평균 " + pct(avgRet(hot)) + " vs " + cold + " " + pct(avgRet(cold)),
+        "같은 4주인데 " + hot + " 상위 10개 평균 수익률은 " + pct(avgRet(hot)) + ", " + cold + "는 " +
+        pct(avgRet(cold)) + "에 그쳤다. 어느 카테고리에서 고르느냐가 브랜드 선택만큼 결과를 갈랐다.", null, hot) +
+      insightCard("숨은 사실 4 · 독점 격차",
+        wide + " 1위는 10위의 " + gap(wide).toFixed(2) + "배",
+        wideSorted[0].name + " " + wideSorted[0].score + "점 대 " +
+        wideSorted[wideSorted.length - 1].name + " " + wideSorted[wideSorted.length - 1].score +
+        "점. 반대로 " + narrow + "는 1·10위 격차가 " + gap(narrow).toFixed(2) +
+        "배로 가장 좁아 역전이 잦은 판이다.", wideSorted[0]);
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-pick-id]"), function (btn) {
+      btn.addEventListener("click", function () {
+        togglePick(btn.getAttribute("data-pick-id"));
+        $("draftSection").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  /* ---------- 재방문 이유: 내 기록 / 다음 측정 카운트다운 ---------- */
+  function nextMondayKST() {
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    var d = new Date(Date.UTC(nowKst.getUTCFullYear(), nowKst.getUTCMonth(),
+      nowKst.getUTCDate(), 0, 30));
+    var add = (8 - d.getUTCDay()) % 7;
+    if (add === 0 && nowKst.getTime() >= d.getTime()) add = 7;
+    d.setUTCDate(d.getUTCDate() + add);
+    return d;
+  }
+  function renderReturnStrip() {
+    var el = $("returnStrip");
+    if (!el) return;
+    var hist = store.predictionHistory || [];
+    if (hist.length) {
+      var wins = hist.filter(function (h) { return h.return > 0; }).length;
+      var last = hist[0];
+      el.innerHTML = "<strong>내 예측 기록: " + hist.length + "전 " + wins + "승" +
+        " (적중률 " + Math.round(100 * wins / hist.length) + "%)</strong>" +
+        "<span>최근 정산 " + esc(last.fromWeek) + " → " + esc(last.toWeek) + " " + pct(last.return) +
+        ". 이번 주 픽을 다시 잠그면 다음 월요일 새 측정에서 또 정산된다.</span>";
+      return;
+    }
+    if (store.prediction) {
+      el.innerHTML = "<strong>예측 잠금 완료 — 다음 월요일 새 측정에서 정산된다</strong>" +
+        "<span>" + esc(store.prediction.weekLabel) + " 픽 " +
+        store.prediction.picks.map(function (x) { return esc(x.name); }).join(", ") +
+        ". 결과가 나오면 이 화면 맨 위에서 바로 확인할 수 있다.</span>";
+      return;
+    }
+    var next = nextMondayKST();
+    var days = Math.ceil((next.getTime() - (Date.now() + 9 * 3600 * 1000)) / 86400000);
+    var label = (next.getUTCMonth() + 1) + "월 " + next.getUTCDate() + "일(월)";
+    el.innerHTML = "<strong>다음 측정 반영: " + label + " 새벽" +
+      (days <= 0 ? " (오늘)" : " · D-" + days) + "</strong>" +
+      "<span>매주 일요일 새 순위가 매겨지고 월요일 새벽에 이 게임에 반영된다. " +
+      "지금 픽을 잠가 두면 다음 측정에서 진짜로 정산된다 — 다시 올 이유가 생긴다.</span>";
+  }
+
   function renderMissions() {
     var week = state.data.weekLabel;
     var doneThisWeek = store.challenges[week] || {};
@@ -362,6 +509,15 @@
         "<div><b>" + esc(c.name) + "</b><p>" + esc(c.desc) + "</p></div>" +
         '<span class="mission-state">' + (done ? "달성" : "미달성") + "</span></div>";
     }).join("");
+    var stripText = $("challengeStripText");
+    if (stripText) {
+      var doneCount = CHALLENGES.filter(function (c) {
+        return !!doneThisWeek[c.id] || (cur && c.test(cur.a, cur.r));
+      }).length;
+      stripText.textContent = doneCount > 0
+        ? "이번 주 챌린지 " + CHALLENGES.length + "개 중 " + doneCount + "개 달성. 나머지도 픽을 바꾸면 실시간으로 판정된다."
+        : "역발상 · 분산 · 안정 챌린지가 열려 있다. 픽을 고르면 실시간으로 달성 여부가 판정된다.";
+    }
   }
 
   function renderBadges() {
@@ -495,7 +651,7 @@
       })
     };
     saveStore();
-    renderPrediction();
+    renderPrediction(); renderReturnStrip();
     toast("예측을 잠갔다. 다음 측정에서 정산된다.");
     $("predictionBox").scrollIntoView({ behavior: "smooth" });
   }
@@ -654,6 +810,15 @@
     }
   });
   $("predictBtn").addEventListener("click", lockPrediction);
+  var redoBtn = $("redoBtn");
+  if (redoBtn) redoBtn.addEventListener("click", function () {
+    state.picks = []; state.weights = {}; persistPicks();
+    $("settleSection").hidden = true;
+    $("leagueBox").hidden = true;
+    renderBrands(); renderRoster(); renderMissions();
+    $("draftSection").scrollIntoView({ behavior: "smooth" });
+    toast("로스터를 비웠다. 다른 조합으로 다시 골라라.");
+  });
 
   /* ---------- 시작 ---------- */
   function setStatus(msg, isError) {
@@ -690,10 +855,15 @@
       banner.innerHTML = "<strong>리그 도전장이 도착했다.</strong> 상대 픽: " + esc(names) +
         ". 브랜드 5개를 골라 정산하면 승패가 바로 갈린다.";
     }
+    var fromPath = categoryFromPath();
     var fromHash = categoryFromHash();
-    if (fromHash) state.category = fromHash;
+    if (fromPath) state.category = fromPath;
+    else if (fromHash) state.category = fromHash;
+    restorePicks();
     renderTicker(); renderTabs(); renderBrands(); renderRoster();
+    renderInsights(); renderReturnStrip();
     renderMissions(); renderBadges(); renderPrediction();
+    if (state.picks.length === PICK_COUNT) renderSettle();
     if (data.fallbackReason) {
       setStatus(esc(data.fallbackReason) +
         ' <button type="button" class="btn-ghost btn-retry" id="retryBtn">다시 시도</button>', true);
