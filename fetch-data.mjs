@@ -167,7 +167,7 @@ async function main() {
         prevRank: r.previous_rank ?? r.rank,
         score: r.score,
         trend,
-        sourceUrl: "https://www.genrank.com",
+        sourceUrl: `https://www.genrank.com/ko-kr/c/${cat.key}`,
       });
     }
   }

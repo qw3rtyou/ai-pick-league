@@ -35,7 +35,10 @@
 
   window.DataAdapter = {
     load: function () {
-      return fetch("data.json", { cache: "no-cache" })
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+      return fetch("data.json", { cache: "no-cache", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (timer) clearTimeout(timer); return r; })
         .then(function (r) {
           if (!r.ok) throw new Error("data.json " + r.status);
           return r.json();

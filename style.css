@@ -212,3 +212,32 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .share-row{grid-template-columns:1fr}
   .toolbar{flex-direction:column}
 }
+
+/* 심사 지적 개선: 원본 링크·상태 표시·모바일 터치 */
+.data-status{border:2px solid var(--line);background:#fffdf4;padding:10px 14px;
+  font-size:14px;font-weight:700;margin:10px 0 14px;line-height:1.5}
+.data-status.error{background:#ffe3de}
+.btn-retry{min-height:40px;padding:6px 14px;margin-left:8px;font-weight:800}
+.source-link{color:#0a5c2e;font-weight:800;text-decoration:underline;
+  text-underline-offset:2px;white-space:nowrap}
+.brand-row{cursor:pointer;text-align:left;width:100%}
+.brand-row:focus-visible,.cat-tab:focus-visible,a:focus-visible,button:focus-visible{
+  outline:3px solid var(--lime-dark);outline-offset:2px}
+.static-row{cursor:default}
+.cat-tab{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:800}
+.toolbar input,.toolbar select{min-height:48px}
+.alloc-ctrl button{min-width:44px;min-height:44px}
+.share-row button,.btn-primary,.btn-dark,.btn-ghost{min-height:48px}
+@media (max-width:560px){
+  main{padding:0 14px}
+  .topbar{padding:12px 14px}
+  .hero{padding:30px 0 22px}
+  .hero-stats{gap:20px}
+  .brand-row{padding:14px 10px}
+  .brand-name{word-break:keep-all;overflow-wrap:anywhere}
+  .source-link{white-space:normal}
+  .share-row{flex-direction:column}
+  .share-row button{width:100%}
+}
+.static-row{grid-template-columns:52px 1fr auto}
+@media (max-width:560px){.static-row{grid-template-columns:42px 1fr auto}}

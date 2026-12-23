@@ -15,6 +15,28 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   };
+  function categoryKeyOf(name) {
+    if (name === "전체") return "all";
+    var b = state.data.brands.filter(function (x) { return x.category === name; })[0];
+    return b && b.categoryKey ? b.categoryKey : encodeURIComponent(name);
+  }
+  function categoryFromHash() {
+    var m = location.hash.match(/^#\/category\/([^?&#]+)/);
+    if (!m || !state.data) return null;
+    var key = decodeURIComponent(m[1]);
+    if (key === "all") return "전체";
+    var b = state.data.brands.filter(function (x) { return x.categoryKey === key; })[0];
+    if (b) return b.category;
+    return state.data.categories.indexOf(key) !== -1 ? key : null;
+  }
+  function applyHashCategory() {
+    var c = categoryFromHash();
+    if (c && c !== state.category) {
+      state.category = c; state.query = ""; $("searchInput").value = "";
+      renderTabs(); renderBrands();
+    }
+  }
+  window.addEventListener("hashchange", applyHashCategory);
   function brand(id) {
     return state.data.brands.filter(function (b) { return b.id === id; })[0];
   }
@@ -118,12 +140,14 @@
 
   function renderTabs() {
     $("catTabs").innerHTML = state.data.categories.map(function (c) {
-      return '<button type="button" class="cat-tab' + (c === state.category ? " active" : "") +
-        '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+      return '<a class="cat-tab' + (c === state.category ? " active" : "") +
+        '" href="#/category/' + esc(categoryKeyOf(c)) + '" data-cat="' + esc(c) +
+        '"' + (c === state.category ? ' aria-current="true"' : "") + ">" + esc(c) + "</a>";
     }).join("");
     Array.prototype.forEach.call($("catTabs").children, function (btn) {
       btn.addEventListener("click", function () {
         state.category = btn.getAttribute("data-cat");
+        state.query = ""; $("searchInput").value = "";
         renderTabs(); renderBrands();
       });
     });
@@ -149,12 +173,17 @@
       var r = trendReturn(b), risk = riskGrade(b), st = streak(b);
       var streakText = st.count >= 2
         ? st.count + "주 연속 " + (st.dir > 0 ? "상승" : "하락") : "추세 혼조";
-      return '<button type="button" class="brand-row' + (picked ? " picked" : "") +
-        '" data-id="' + esc(b.id) + '" aria-pressed="' + picked + '">' +
+      var sourceUrl = b.sourceUrl && b.sourceUrl !== "https://www.genrank.com"
+        ? b.sourceUrl
+        : "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(b.categoryKey || "");
+      return '<div role="button" tabindex="0" class="brand-row' + (picked ? " picked" : "") +
+        '" data-id="' + esc(b.id) + '" aria-pressed="' + picked +
+        '" aria-label="' + esc(b.name) + (picked ? " 선택됨, 다시 누르면 빼기" : " 선택하기") + '">' +
         '<span class="brand-rank">' + b.rank + "<small>" + esc(b.category) + "</small></span>" +
         '<span class="brand-main"><span class="brand-name">' + esc(b.name) + "</span>" +
         '<span class="brand-meta" style="display:block">AI 추천 점수 ' + b.score +
-        " · 지난주 " + b.prevRank + "위</span>" +
+        " · 지난주 " + b.prevRank + '위 · <a class="source-link" href="' + esc(sourceUrl) +
+        '" target="_blank" rel="noopener">GenRank 원본 순위 보기</a></span>' +
         '<span class="brand-tags"><span class="tag ' + risk.cls + '">' + risk.label + "</span>" +
         '<span class="tag">' + momentumLabel(b) + "</span>" +
         '<span class="tag">' + streakText + "</span></span>" +
@@ -167,10 +196,20 @@
         '<span class="trend" style="display:block;color:' + (r >= 0 ? "var(--up)" : "var(--down)") +
         '">4주 ' + pct(r) + "</span></span>" +
         '<span class="pick-tag">내 로스터에 있음 — 다시 누르면 빼기</span>' +
-        "</button>";
+        "</div>";
     }).join("");
     Array.prototype.forEach.call($("brandList").children, function (row) {
-      row.addEventListener("click", function () { togglePick(row.getAttribute("data-id")); });
+      row.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a.source-link")) return;
+        togglePick(row.getAttribute("data-id"));
+      });
+      row.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") &&
+            !(e.target.closest && e.target.closest("a.source-link"))) {
+          e.preventDefault();
+          togglePick(row.getAttribute("data-id"));
+        }
+      });
     });
   }
 
@@ -378,8 +417,9 @@
     Array.prototype.forEach.call(
       $("allocList").querySelectorAll("[data-adj]"), function (btn) {
         btn.addEventListener("click", function () {
-          var parts = btn.getAttribute("data-adj").split(":");
-          var id = parts[0], delta = parseInt(parts[1], 10);
+          var raw = btn.getAttribute("data-adj");
+          var cut = raw.lastIndexOf(":");
+          var id = raw.slice(0, cut), delta = parseInt(raw.slice(cut + 1), 10);
           state.weights[id] = Math.max(0, Math.min(100, state.weights[id] + delta));
           renderSettle();
         });
@@ -616,7 +656,22 @@
   $("predictBtn").addEventListener("click", lockPrediction);
 
   /* ---------- 시작 ---------- */
-  window.DataAdapter.load().then(function (data) {
+  function setStatus(msg, isError) {
+    var el = $("dataStatus");
+    if (!el) return;
+    el.hidden = !msg;
+    el.classList.toggle("error", !!isError);
+    el.innerHTML = msg || "";
+    var retry = $("retryBtn");
+    if (retry) retry.addEventListener("click", loadData);
+  }
+  function loadData() {
+    setStatus("최신 측정 데이터를 확인하는 중… 아래 목록은 직전 측정 기준이다.");
+    var slow = setTimeout(function () {
+      setStatus("응답이 느리다. 아래 목록은 직전 측정 기준이며, 최신 데이터가 도착하면 자동으로 바뀐다.");
+    }, 2500);
+    window.DataAdapter.load().then(function (data) {
+    clearTimeout(slow);
     state.data = data;
     $("weekBadge").textContent = data.weekLabel;
     $("statBrands").textContent = data.brands.length;
@@ -635,12 +690,23 @@
       banner.innerHTML = "<strong>리그 도전장이 도착했다.</strong> 상대 픽: " + esc(names) +
         ". 브랜드 5개를 골라 정산하면 승패가 바로 갈린다.";
     }
+    var fromHash = categoryFromHash();
+    if (fromHash) state.category = fromHash;
     renderTicker(); renderTabs(); renderBrands(); renderRoster();
     renderMissions(); renderBadges(); renderPrediction();
-  }).catch(function (err) {
-    $("weekBadge").textContent = "데이터 로드 실패";
-    $("brandList").innerHTML =
-      '<p class="empty-note">데이터를 불러오지 못했다. 새로고침해 보거나 잠시 뒤 다시 와라.</p>';
-    console.error(err);
-  });
+    if (data.fallbackReason) {
+      setStatus(esc(data.fallbackReason) +
+        ' <button type="button" class="btn-ghost btn-retry" id="retryBtn">다시 시도</button>', true);
+    } else {
+      setStatus(esc(data.weekLabel) + " · 브랜드 " + data.brands.length +
+        "개 · 카테고리 " + (data.categories.length - 1) + "개 — 카드를 눌러 5개를 골라라.");
+    }
+    }).catch(function (err) {
+      clearTimeout(slow);
+      setStatus('최신 데이터를 불러오지 못했다. 아래 목록은 직전 측정 기준이다. ' +
+        '<button type="button" class="btn-ghost btn-retry" id="retryBtn">다시 시도</button>', true);
+      console.error(err);
+    });
+  }
+  loadData();
 })();
