@@ -1,9 +1,9 @@
 {
   "sample": false,
   "source": "GenRank.com",
-  "weekStart": "2026-12-20",
-  "weekLabel": "2026-12-20 주 측정",
-  "generatedAt": "2026-12-22T04:01:59.586Z",
+  "weekStart": "2026-12-27",
+  "weekLabel": "2026-12-27 주 측정",
+  "generatedAt": "2026-12-27T19:59:42.677Z",
   "categories": [
     "전체",
     "영화 및 시네마",
@@ -13,8 +13,8 @@
     "자동차 서비스",
     "이커머스 및 쇼핑",
     "게임 이벤트",
-    "한국 영화",
-    "호텔 및 숙박"
+    "세제 및 청소용품",
+    "애슬레저 및 운동복"
   ],
   "brands": [
     {
@@ -24,15 +24,15 @@
       "categoryKey": "content-film",
       "rank": 1,
       "prevRank": 1,
-      "score": 293.8,
+      "score": 288.5,
       "trend": [
-        290.5,
         302.4,
         296.8,
-        293.8
+        293.8,
+        288.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.0114
+      "trendReturn": -0.046
     },
     {
       "id": "content-film:c3407a13-7393-422d-95af-47273c0317ab",
@@ -41,15 +41,15 @@
       "categoryKey": "content-film",
       "rank": 2,
       "prevRank": 2,
-      "score": 283,
+      "score": 278.4,
       "trend": [
-        249.5,
         269,
         278,
-        283
+        283,
+        278.4
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.1343
+      "trendReturn": 0.0349
     },
     {
       "id": "content-film:9ec795e1-96ab-4ef7-b922-b03555ff27de",
@@ -58,15 +58,15 @@
       "categoryKey": "content-film",
       "rank": 3,
       "prevRank": 3,
-      "score": 191.6,
+      "score": 189.1,
       "trend": [
-        185.4,
         190.7,
         186.6,
-        191.6
+        191.6,
+        189.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.0334
+      "trendReturn": -0.0084
     },
     {
       "id": "content-film:065bd043-cf31-4e54-8d04-a33c7326a110",
@@ -75,66 +75,66 @@
       "categoryKey": "content-film",
       "rank": 4,
       "prevRank": 4,
-      "score": 179.3,
+      "score": 186.3,
       "trend": [
-        181.7,
         176.2,
         175.3,
-        179.3
+        179.3,
+        186.3
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": -0.0132
-    },
-    {
-      "id": "content-film:b698f81f-59b5-471b-83b6-4d7870776c9b",
-      "name": "살인의 추억",
-      "category": "영화 및 시네마",
-      "categoryKey": "content-film",
-      "rank": 5,
-      "prevRank": 5,
-      "score": 169.2,
-      "trend": [
-        171,
-        176.7,
-        172.5,
-        169.2
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": -0.0105
+      "trendReturn": 0.0573
     },
     {
       "id": "content-film:5833de4a-92bd-4181-89d3-99638e2ec99d",
       "name": "로마 (Roma, 2018)",
       "category": "영화 및 시네마",
       "categoryKey": "content-film",
-      "rank": 6,
-      "prevRank": 11,
-      "score": 166.3,
+      "rank": 5,
+      "prevRank": 6,
+      "score": 181.1,
       "trend": [
-        133.3,
         152.5,
         149.3,
-        166.3
+        166.3,
+        181.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.2476
+      "trendReturn": 0.1875
     },
     {
-      "id": "content-film:f6e3bc11-0895-476d-acbf-e3467a3660a6",
-      "name": "벌새",
+      "id": "content-film:d528c2ca-0e6f-4075-9ac3-e8a872cca6fb",
+      "name": "대부",
+      "category": "영화 및 시네마",
+      "categoryKey": "content-film",
+      "rank": 6,
+      "prevRank": 11,
+      "score": 169.4,
+      "trend": [
+        150.6,
+        158.8,
+        147.4,
+        169.4
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
+      "trendReturn": 0.1248
+    },
+    {
+      "id": "content-film:b698f81f-59b5-471b-83b6-4d7870776c9b",
+      "name": "살인의 추억",
       "category": "영화 및 시네마",
       "categoryKey": "content-film",
       "rank": 7,
-      "prevRank": 6,
-      "score": 165.6,
+      "prevRank": 5,
+      "score": 167.3,
       "trend": [
-        156.4,
-        156.1,
-        164.3,
-        165.6
+        176.7,
+        172.5,
+        169.2,
+        167.3
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.0588
+      "trendReturn": -0.0532
     },
     {
       "id": "content-film:25711098-2d5a-4881-ae44-f82980e08b71",
@@ -142,16 +142,16 @@
       "category": "영화 및 시네마",
       "categoryKey": "content-film",
       "rank": 8,
-      "prevRank": 10,
-      "score": 162.1,
+      "prevRank": 8,
+      "score": 166.3,
       "trend": [
-        146.6,
         147.6,
         153.1,
-        162.1
+        162.1,
+        166.3
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.1057
+      "trendReturn": 0.1267
     },
     {
       "id": "content-film:f5b370b7-494d-470e-a088-7aa92f9308c0",
@@ -160,32 +160,32 @@
       "categoryKey": "content-film",
       "rank": 9,
       "prevRank": 9,
-      "score": 159.4,
+      "score": 159.6,
       "trend": [
-        155.2,
         164.6,
         156.8,
-        159.4
+        159.4,
+        159.6
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.0271
+      "trendReturn": -0.0304
     },
     {
-      "id": "content-film:9d40455b-611d-490c-98b4-3d2a509064dd",
-      "name": "코코",
+      "id": "content-film:f6e3bc11-0895-476d-acbf-e3467a3660a6",
+      "name": "벌새",
       "category": "영화 및 시네마",
       "categoryKey": "content-film",
       "rank": 10,
       "prevRank": 7,
-      "score": 156.8,
+      "score": 158.5,
       "trend": [
-        142.5,
-        155,
+        156.1,
         164.3,
-        156.8
+        165.6,
+        158.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film",
-      "trendReturn": 0.1004
+      "trendReturn": 0.0154
     },
     {
       "id": "content-music:30cdf4d3-501e-449f-8015-4b000020fe16",
@@ -194,15 +194,15 @@
       "categoryKey": "content-music",
       "rank": 1,
       "prevRank": 1,
-      "score": 557.5,
+      "score": 596.7,
       "trend": [
-        523,
         534.3,
         539.2,
-        557.5
+        557.5,
+        596.7
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.066
+      "trendReturn": 0.1168
     },
     {
       "id": "content-music:b4aa18f4-70a4-43e3-8717-7fc07e804a56",
@@ -211,151 +211,151 @@
       "categoryKey": "content-music",
       "rank": 2,
       "prevRank": 2,
-      "score": 336,
+      "score": 475.5,
       "trend": [
-        357.3,
         361.7,
         347.5,
-        336
+        336,
+        475.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": -0.0596
-    },
-    {
-      "id": "content-music:25870e30-c2a2-4047-b56b-c7671df3be6e",
-      "name": "Bad Bunny",
-      "category": "음악 아티스트",
-      "categoryKey": "content-music",
-      "rank": 3,
-      "prevRank": 3,
-      "score": 296,
-      "trend": [
-        266.8,
-        274.5,
-        292.9,
-        296
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.1094
-    },
-    {
-      "id": "content-music:e3e50e4d-b868-4640-b0d7-cde1d36791e2",
-      "name": "Taylor Swift",
-      "category": "음악 아티스트",
-      "categoryKey": "content-music",
-      "rank": 4,
-      "prevRank": 4,
-      "score": 281.1,
-      "trend": [
-        266.6,
-        287.2,
-        288.8,
-        281.1
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.0544
-    },
-    {
-      "id": "content-music:df223c4d-db4a-4363-950e-6b99a06da0e1",
-      "name": "블랙핑크",
-      "category": "음악 아티스트",
-      "categoryKey": "content-music",
-      "rank": 5,
-      "prevRank": 5,
-      "score": 274.4,
-      "trend": [
-        283.3,
-        279.8,
-        268.8,
-        274.4
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": -0.0314
-    },
-    {
-      "id": "content-music:ba3b9e09-2b13-4550-a64a-7349bbbbcc71",
-      "name": "The Beatles",
-      "category": "음악 아티스트",
-      "categoryKey": "content-music",
-      "rank": 6,
-      "prevRank": 6,
-      "score": 254.3,
-      "trend": [
-        231,
-        240.9,
-        243.7,
-        254.3
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.1009
+      "trendReturn": 0.3146
     },
     {
       "id": "content-music:965e81de-645f-44fd-a87b-588bc20cc08f",
       "name": "송가인",
       "category": "음악 아티스트",
       "categoryKey": "content-music",
-      "rank": 7,
+      "rank": 3,
       "prevRank": 7,
-      "score": 203.3,
+      "score": 352.6,
       "trend": [
-        208.2,
         208,
         207.6,
-        203.3
+        203.3,
+        352.6
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": -0.0235
+      "trendReturn": 0.6952
     },
     {
       "id": "content-music:9577a0c9-0bef-4bf3-ac69-44e94250e2cf",
       "name": "아이유",
       "category": "음악 아티스트",
       "categoryKey": "content-music",
-      "rank": 8,
+      "rank": 4,
       "prevRank": 8,
-      "score": 200.7,
+      "score": 326.2,
       "trend": [
-        221.3,
         202.9,
         199,
-        200.7
+        200.7,
+        326.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": -0.0931
+      "trendReturn": 0.6077
     },
     {
-      "id": "content-music:c273f41e-6814-419a-88d3-6a2ab113cd13",
-      "name": "Shakira",
+      "id": "content-music:29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "name": "성시경",
+      "category": "음악 아티스트",
+      "categoryKey": "content-music",
+      "rank": 5,
+      "prevRank": 18,
+      "score": 311.7,
+      "trend": [
+        148.9,
+        161.9,
+        167.3,
+        311.7
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
+      "trendReturn": 1.0934
+    },
+    {
+      "id": "content-music:e3e50e4d-b868-4640-b0d7-cde1d36791e2",
+      "name": "Taylor Swift",
+      "category": "음악 아티스트",
+      "categoryKey": "content-music",
+      "rank": 6,
+      "prevRank": 4,
+      "score": 287.8,
+      "trend": [
+        287.2,
+        288.8,
+        281.1,
+        287.8
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
+      "trendReturn": 0.0021
+    },
+    {
+      "id": "content-music:25870e30-c2a2-4047-b56b-c7671df3be6e",
+      "name": "Bad Bunny",
+      "category": "음악 아티스트",
+      "categoryKey": "content-music",
+      "rank": 7,
+      "prevRank": 3,
+      "score": 284.5,
+      "trend": [
+        274.5,
+        292.9,
+        296,
+        284.5
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
+      "trendReturn": 0.0364
+    },
+    {
+      "id": "content-music:df223c4d-db4a-4363-950e-6b99a06da0e1",
+      "name": "블랙핑크",
+      "category": "음악 아티스트",
+      "categoryKey": "content-music",
+      "rank": 8,
+      "prevRank": 5,
+      "score": 278,
+      "trend": [
+        279.8,
+        268.8,
+        274.4,
+        278
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
+      "trendReturn": -0.0064
+    },
+    {
+      "id": "content-music:baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "name": "백지영",
       "category": "음악 아티스트",
       "categoryKey": "content-music",
       "rank": 9,
-      "prevRank": 9,
-      "score": 199.1,
+      "prevRank": 25,
+      "score": 253.8,
       "trend": [
-        182.8,
-        183.2,
-        188.9,
-        199.1
+        142.9,
+        157.1,
+        150.6,
+        253.8
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.0892
+      "trendReturn": 0.7761
     },
     {
-      "id": "content-music:b8a63476-6276-4ce7-8a51-a4f9b68bac62",
-      "name": "Arijit Singh",
+      "id": "content-music:c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "name": "박정현",
       "category": "음악 아티스트",
       "categoryKey": "content-music",
       "rank": 10,
-      "prevRank": 17,
-      "score": 183.8,
+      "prevRank": 54,
+      "score": 247.8,
       "trend": [
-        150.4,
-        155.9,
-        166.4,
-        183.8
+        103.3,
+        106.5,
+        114.8,
+        247.8
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/content-music",
-      "trendReturn": 0.2221
+      "trendReturn": 1.3988
     },
     {
       "id": "places-travel:be239a1b-395a-43d6-b4bd-45a69209da7b",
@@ -364,15 +364,15 @@
       "categoryKey": "places-travel",
       "rank": 1,
       "prevRank": 1,
-      "score": 396.7,
+      "score": 394.1,
       "trend": [
-        379.6,
         403.3,
         393.5,
-        396.7
+        396.7,
+        394.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.045
+      "trendReturn": -0.0228
     },
     {
       "id": "places-travel:73721fd0-5804-4b1a-a840-008ae82800cd",
@@ -381,15 +381,15 @@
       "categoryKey": "places-travel",
       "rank": 2,
       "prevRank": 2,
-      "score": 331.8,
+      "score": 325.2,
       "trend": [
-        307.2,
         334.1,
         340.2,
-        331.8
+        331.8,
+        325.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.0801
+      "trendReturn": -0.0266
     },
     {
       "id": "places-travel:7a2778f5-1d30-436a-b991-551b03d49503",
@@ -398,15 +398,15 @@
       "categoryKey": "places-travel",
       "rank": 3,
       "prevRank": 3,
-      "score": 252.3,
+      "score": 256.5,
       "trend": [
-        231.5,
         253.3,
         249,
-        252.3
+        252.3,
+        256.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.0898
+      "trendReturn": 0.0126
     },
     {
       "id": "places-travel:2c28397e-59c3-42c6-8e00-15149aa9da03",
@@ -415,83 +415,83 @@
       "categoryKey": "places-travel",
       "rank": 4,
       "prevRank": 4,
-      "score": 241.2,
+      "score": 236.9,
       "trend": [
-        257.2,
         243.1,
         247.4,
-        241.2
+        241.2,
+        236.9
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": -0.0622
-    },
-    {
-      "id": "places-travel:3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
-      "name": "제주",
-      "category": "여행지 및 관광",
-      "categoryKey": "places-travel",
-      "rank": 5,
-      "prevRank": 5,
-      "score": 219.4,
-      "trend": [
-        224.7,
-        237.6,
-        234.6,
-        219.4
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": -0.0236
+      "trendReturn": -0.0255
     },
     {
       "id": "places-travel:2ee93fb2-3f8d-43f4-8c45-ad7a2f8c345c",
       "name": "설악산",
       "category": "여행지 및 관광",
       "categoryKey": "places-travel",
-      "rank": 6,
-      "prevRank": 7,
-      "score": 211.1,
+      "rank": 5,
+      "prevRank": 6,
+      "score": 215,
       "trend": [
-        183.9,
         193.3,
         199.3,
-        211.1
+        211.1,
+        215
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.1479
-    },
-    {
-      "id": "places-travel:23b10a4d-d961-478f-88af-7896235b27f8",
-      "name": "대만",
-      "category": "여행지 및 관광",
-      "categoryKey": "places-travel",
-      "rank": 7,
-      "prevRank": 6,
-      "score": 200.6,
-      "trend": [
-        164.9,
-        192.6,
-        199.9,
-        200.6
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.2165
+      "trendReturn": 0.1123
     },
     {
       "id": "places-travel:793cece5-5004-4587-9ae0-687110edb01e",
       "name": "이탈리아",
       "category": "여행지 및 관광",
       "categoryKey": "places-travel",
-      "rank": 8,
+      "rank": 6,
       "prevRank": 8,
-      "score": 193.1,
+      "score": 204.1,
       "trend": [
-        180.9,
         182.4,
         182.9,
-        193.1
+        193.1,
+        204.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.0674
+      "trendReturn": 0.119
+    },
+    {
+      "id": "places-travel:3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+      "name": "제주",
+      "category": "여행지 및 관광",
+      "categoryKey": "places-travel",
+      "rank": 7,
+      "prevRank": 5,
+      "score": 204,
+      "trend": [
+        237.6,
+        234.6,
+        219.4,
+        204
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
+      "trendReturn": -0.1414
+    },
+    {
+      "id": "places-travel:23b10a4d-d961-478f-88af-7896235b27f8",
+      "name": "대만",
+      "category": "여행지 및 관광",
+      "categoryKey": "places-travel",
+      "rank": 8,
+      "prevRank": 7,
+      "score": 190.5,
+      "trend": [
+        192.6,
+        199.9,
+        200.6,
+        190.5
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
+      "trendReturn": -0.0109
     },
     {
       "id": "places-travel:a2aca7a8-9cea-4107-a455-2c296c9ea9f7",
@@ -499,16 +499,16 @@
       "category": "여행지 및 관광",
       "categoryKey": "places-travel",
       "rank": 9,
-      "prevRank": 10,
-      "score": 180.6,
+      "prevRank": 9,
+      "score": 178.9,
       "trend": [
-        129.7,
         152.7,
         166,
-        180.6
+        180.6,
+        178.9
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": 0.3924
+      "trendReturn": 0.1716
     },
     {
       "id": "places-travel:bbaac6e1-7881-4f80-9f2c-331036eefe53",
@@ -516,16 +516,16 @@
       "category": "여행지 및 관광",
       "categoryKey": "places-travel",
       "rank": 10,
-      "prevRank": 9,
-      "score": 159.8,
+      "prevRank": 10,
+      "score": 158.5,
       "trend": [
-        162.6,
         171.4,
         169.6,
-        159.8
+        159.8,
+        158.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/places-travel",
-      "trendReturn": -0.0172
+      "trendReturn": -0.0753
     },
     {
       "id": "products-fashion:47b65312-286a-45b9-9923-3ffcb93e0934",
@@ -534,15 +534,15 @@
       "categoryKey": "products-fashion",
       "rank": 1,
       "prevRank": 1,
-      "score": 1145.6,
+      "score": 1835.1,
       "trend": [
-        975.4,
         1056.3,
         1106.6,
-        1145.6
+        1145.6,
+        1835.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.1745
+      "trendReturn": 0.7373
     },
     {
       "id": "products-fashion:f27b24f0-80a4-42b9-90b9-96e2023144f9",
@@ -551,32 +551,32 @@
       "categoryKey": "products-fashion",
       "rank": 2,
       "prevRank": 2,
-      "score": 872.4,
+      "score": 1139.1,
       "trend": [
-        808.8,
         836.5,
         883.4,
-        872.4
+        872.4,
+        1139.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.0786
+      "trendReturn": 0.3617
     },
     {
-      "id": "products-fashion:ddaaeb84-f151-468a-9f28-03a5385a97da",
-      "name": "Cartier",
+      "id": "products-fashion:d2d482aa-ca63-49a9-ae55-2c9b9939b81d",
+      "name": "폴로 랄프 로렌",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
       "rank": 3,
-      "prevRank": 3,
-      "score": 462.4,
+      "prevRank": 12,
+      "score": 698.4,
       "trend": [
-        429.8,
-        417.2,
-        436.1,
-        462.4
+        257.1,
+        268.7,
+        268.1,
+        698.4
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.0758
+      "trendReturn": 1.7165
     },
     {
       "id": "products-fashion:fc2e295e-5ce9-421d-9bf6-638e4f91331a",
@@ -585,117 +585,117 @@
       "categoryKey": "products-fashion",
       "rank": 4,
       "prevRank": 4,
-      "score": 403.9,
+      "score": 629.3,
       "trend": [
-        398,
         412.8,
         418.7,
-        403.9
+        403.9,
+        629.3
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.0148
+      "trendReturn": 0.5245
+    },
+    {
+      "id": "products-fashion:7b877a53-ab9e-4c0f-b391-40e6b27debb8",
+      "name": "Gucci",
+      "category": "패션 및 의류",
+      "categoryKey": "products-fashion",
+      "rank": 5,
+      "prevRank": 11,
+      "score": 610,
+      "trend": [
+        261,
+        260.8,
+        272.9,
+        610
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
+      "trendReturn": 1.3372
     },
     {
       "id": "products-fashion:62e88826-34c9-4cce-a556-453b812e3d70",
       "name": "노스페이스",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
-      "rank": 5,
+      "rank": 6,
       "prevRank": 5,
-      "score": 335.3,
+      "score": 547.6,
       "trend": [
-        285.5,
         310.9,
         325.7,
-        335.3
+        335.3,
+        547.6
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.1744
+      "trendReturn": 0.7613
     },
     {
-      "id": "products-fashion:3b482d82-f932-4c26-9c39-614a24c97813",
-      "name": "안다르",
-      "category": "패션 및 의류",
-      "categoryKey": "products-fashion",
-      "rank": 6,
-      "prevRank": 6,
-      "score": 303.5,
-      "trend": [
-        309.8,
-        320.1,
-        310.7,
-        303.5
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": -0.0203
-    },
-    {
-      "id": "products-fashion:b0fa8886-f08b-40b4-b2f4-efe46d98989a",
-      "name": "나이키",
+      "id": "products-fashion:af79e0c5-4bf4-4aef-8ec9-dcbb3967f98e",
+      "name": "닥스",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
       "rank": 7,
-      "prevRank": 7,
-      "score": 296.4,
+      "prevRank": 21,
+      "score": 531.2,
       "trend": [
-        301,
-        304.8,
-        302.5,
-        296.4
+        204.9,
+        186.3,
+        203.1,
+        531.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": -0.0153
+      "trendReturn": 1.5925
     },
     {
-      "id": "products-fashion:b8a25985-4554-466e-b9e3-7a2b5af31417",
-      "name": "젝시믹스",
+      "id": "products-fashion:7ac74ba0-7ced-4d3e-a2c5-af9974ac71d0",
+      "name": "루이 비통",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
       "rank": 8,
-      "prevRank": 9,
-      "score": 286.3,
+      "prevRank": 17,
+      "score": 519.2,
       "trend": [
-        266.2,
-        282.7,
-        286.5,
-        286.3
+        198.1,
+        219.2,
+        220.3,
+        519.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.0755
+      "trendReturn": 1.6209
     },
     {
-      "id": "products-fashion:80d94908-0021-4d88-ac88-62e6d993c7bb",
-      "name": "리바이스",
+      "id": "products-fashion:ddaaeb84-f151-468a-9f28-03a5385a97da",
+      "name": "Cartier",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
       "rank": 9,
-      "prevRank": 13,
-      "score": 281.4,
+      "prevRank": 3,
+      "score": 468,
       "trend": [
-        219.3,
-        224.9,
-        256.4,
-        281.4
+        417.2,
+        436.1,
+        462.4,
+        468
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": 0.2832
+      "trendReturn": 0.1218
     },
     {
-      "id": "products-fashion:f5d20328-9715-4f4c-9dd1-260276a7652e",
-      "name": "탑텐",
+      "id": "products-fashion:0d207767-aa54-476b-be76-b903303f01be",
+      "name": "프라다",
       "category": "패션 및 의류",
       "categoryKey": "products-fashion",
       "rank": 10,
-      "prevRank": 8,
-      "score": 273.6,
+      "prevRank": 29,
+      "score": 450.2,
       "trend": [
-        294.7,
-        305.3,
-        296.6,
-        273.6
+        140.7,
+        163.7,
+        188.3,
+        450.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion",
-      "trendReturn": -0.0716
+      "trendReturn": 2.1997
     },
     {
       "id": "services-auto:8ab28b69-e2b1-49e1-9790-ab6616f2377f",
@@ -704,15 +704,15 @@
       "categoryKey": "services-auto",
       "rank": 1,
       "prevRank": 1,
-      "score": 389.7,
+      "score": 385.1,
       "trend": [
-        366.9,
         371.8,
         383.1,
-        389.7
+        389.7,
+        385.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0621
+      "trendReturn": 0.0358
     },
     {
       "id": "services-auto:7b1d6db8-995b-44b1-89c2-dd049c0e8668",
@@ -720,16 +720,16 @@
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
       "rank": 2,
-      "prevRank": 3,
-      "score": 363.7,
+      "prevRank": 2,
+      "score": 362.1,
       "trend": [
-        348.3,
         364.3,
         358.6,
-        363.7
+        363.7,
+        362.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0442
+      "trendReturn": -0.006
     },
     {
       "id": "services-auto:6a613e2c-41e9-4377-8399-3fa2804f7089",
@@ -737,16 +737,16 @@
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
       "rank": 3,
-      "prevRank": 2,
-      "score": 342.6,
+      "prevRank": 3,
+      "score": 324.2,
       "trend": [
-        380.2,
         375.1,
         364.2,
-        342.6
+        342.6,
+        324.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": -0.0989
+      "trendReturn": -0.1357
     },
     {
       "id": "services-auto:8bdd743e-f51b-440f-a15d-296e3094dad9",
@@ -755,15 +755,15 @@
       "categoryKey": "services-auto",
       "rank": 4,
       "prevRank": 4,
-      "score": 314.5,
+      "score": 308.5,
       "trend": [
-        311.6,
         322.7,
         324.7,
-        314.5
+        314.5,
+        308.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0093
+      "trendReturn": -0.044
     },
     {
       "id": "services-auto:3c1cebc8-8e7b-4d42-8aff-c0e0c07cf3a6",
@@ -772,134 +772,134 @@
       "categoryKey": "services-auto",
       "rank": 5,
       "prevRank": 5,
-      "score": 298.6,
+      "score": 301.2,
       "trend": [
-        278.1,
         281.4,
         289.6,
-        298.6
+        298.6,
+        301.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0737
-    },
-    {
-      "id": "services-auto:2a93911c-2292-4fa6-97aa-2163efe8a090",
-      "name": "KB차차차",
-      "category": "자동차 서비스",
-      "categoryKey": "services-auto",
-      "rank": 6,
-      "prevRank": 6,
-      "score": 215.2,
-      "trend": [
-        236.6,
-        217.8,
-        218.5,
-        215.2
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": -0.0904
+      "trendReturn": 0.0704
     },
     {
       "id": "services-auto:b1d4997f-cccd-4977-94cf-f8b529e5721a",
       "name": "T-Station",
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
-      "rank": 7,
-      "prevRank": 8,
-      "score": 213.2,
+      "rank": 6,
+      "prevRank": 7,
+      "score": 214.9,
       "trend": [
-        243,
         220.5,
         209.1,
-        213.2
+        213.2,
+        214.9
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": -0.1226
+      "trendReturn": -0.0254
     },
     {
-      "id": "services-auto:f79e0d88-5adb-4fcc-a201-a88e83e6ea26",
-      "name": "헤이딜러",
+      "id": "services-auto:2a93911c-2292-4fa6-97aa-2163efe8a090",
+      "name": "KB차차차",
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
-      "rank": 8,
-      "prevRank": 9,
-      "score": 212.7,
+      "rank": 7,
+      "prevRank": 6,
+      "score": 209.6,
       "trend": [
-        203.8,
-        191.5,
-        206,
-        212.7
+        217.8,
+        218.5,
+        215.2,
+        209.6
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0437
+      "trendReturn": -0.0376
     },
     {
       "id": "services-auto:73e1778e-de10-4f1d-9c9c-8b0270804f96",
       "name": "타이어프로",
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
-      "rank": 9,
-      "prevRank": 7,
-      "score": 205.4,
+      "rank": 8,
+      "prevRank": 9,
+      "score": 206,
       "trend": [
-        198.3,
         200.6,
         216.7,
-        205.4
+        205.4,
+        206
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.0358
+      "trendReturn": 0.0269
     },
     {
-      "id": "services-auto:a14a6006-29d1-484f-a8b9-4fbeae6c5020",
-      "name": "타이어픽",
+      "id": "services-auto:f79e0d88-5adb-4fcc-a201-a88e83e6ea26",
+      "name": "헤이딜러",
+      "category": "자동차 서비스",
+      "categoryKey": "services-auto",
+      "rank": 9,
+      "prevRank": 8,
+      "score": 198.5,
+      "trend": [
+        191.5,
+        206,
+        212.7,
+        198.5
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
+      "trendReturn": 0.0366
+    },
+    {
+      "id": "services-auto:f9a25635-61b1-439e-a124-0e350b78bcb2",
+      "name": "스피드메이트",
       "category": "자동차 서비스",
       "categoryKey": "services-auto",
       "rank": 10,
-      "prevRank": 11,
-      "score": 179.6,
+      "prevRank": 12,
+      "score": 193.5,
       "trend": [
-        170.4,
-        167.4,
-        180.7,
-        179.6
+        185.2,
+        175.5,
+        169.2,
+        193.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/services-auto",
-      "trendReturn": 0.054
-    },
-    {
-      "id": "software-ecommerce:bf96402c-cbc0-49fe-8046-cbb3e2024129",
-      "name": "Cafe24",
-      "category": "이커머스 및 쇼핑",
-      "categoryKey": "software-ecommerce",
-      "rank": 1,
-      "prevRank": 1,
-      "score": 429.8,
-      "trend": [
-        419,
-        415.7,
-        417,
-        429.8
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0258
+      "trendReturn": 0.0448
     },
     {
       "id": "software-ecommerce:a312e8a9-4880-4b92-a68d-1a26cd068ac4",
       "name": "쿠팡",
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
-      "rank": 2,
-      "prevRank": 3,
-      "score": 429.2,
+      "rank": 1,
+      "prevRank": 2,
+      "score": 435.8,
       "trend": [
-        397.8,
         388.2,
         384.1,
-        429.2
+        429.2,
+        435.8
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0789
+      "trendReturn": 0.1226
+    },
+    {
+      "id": "software-ecommerce:bf96402c-cbc0-49fe-8046-cbb3e2024129",
+      "name": "Cafe24",
+      "category": "이커머스 및 쇼핑",
+      "categoryKey": "software-ecommerce",
+      "rank": 2,
+      "prevRank": 1,
+      "score": 419.9,
+      "trend": [
+        415.7,
+        417,
+        429.8,
+        419.9
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
+      "trendReturn": 0.0101
     },
     {
       "id": "software-ecommerce:f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
@@ -907,16 +907,16 @@
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
       "rank": 3,
-      "prevRank": 2,
-      "score": 389,
+      "prevRank": 3,
+      "score": 371.2,
       "trend": [
-        385.3,
         388,
         389.7,
-        389
+        389,
+        371.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0096
+      "trendReturn": -0.0433
     },
     {
       "id": "software-ecommerce:29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
@@ -925,83 +925,83 @@
       "categoryKey": "software-ecommerce",
       "rank": 4,
       "prevRank": 4,
-      "score": 351.3,
+      "score": 341.4,
       "trend": [
-        366.9,
         358.7,
         352,
-        351.3
+        351.3,
+        341.4
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": -0.0425
-    },
-    {
-      "id": "software-ecommerce:d049bd1d-4fc5-4c33-8cdf-c6a38e7fc001",
-      "name": "플레이오토",
-      "category": "이커머스 및 쇼핑",
-      "categoryKey": "software-ecommerce",
-      "rank": 5,
-      "prevRank": 6,
-      "score": 340,
-      "trend": [
-        312,
-        316.2,
-        328.6,
-        340
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0897
+      "trendReturn": -0.0482
     },
     {
       "id": "software-ecommerce:bfa5b8f2-81d7-467b-b6e8-e5b627fe6c48",
       "name": "사방넷",
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
-      "rank": 6,
-      "prevRank": 5,
-      "score": 338.6,
+      "rank": 5,
+      "prevRank": 6,
+      "score": 340.9,
       "trend": [
-        292.1,
         312.7,
         334.2,
-        338.6
+        338.6,
+        340.9
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.1592
+      "trendReturn": 0.0902
     },
     {
-      "id": "software-ecommerce:7720095d-6188-47b0-b31c-9a2fe452d185",
-      "name": "Wix",
+      "id": "software-ecommerce:d049bd1d-4fc5-4c33-8cdf-c6a38e7fc001",
+      "name": "플레이오토",
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
-      "rank": 7,
-      "prevRank": 8,
-      "score": 321.2,
+      "rank": 6,
+      "prevRank": 5,
+      "score": 333.5,
       "trend": [
-        309.4,
-        307.9,
-        314.3,
-        321.2
+        316.2,
+        328.6,
+        340,
+        333.5
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0381
+      "trendReturn": 0.0547
     },
     {
       "id": "software-ecommerce:2d626e8d-1a7d-4a44-9542-db90f373b2f0",
       "name": "Shopify",
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
-      "rank": 8,
-      "prevRank": 7,
-      "score": 320.1,
+      "rank": 7,
+      "prevRank": 8,
+      "score": 328.2,
       "trend": [
-        362.5,
         336.9,
         328.2,
-        320.1
+        320.1,
+        328.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": -0.117
+      "trendReturn": -0.0258
+    },
+    {
+      "id": "software-ecommerce:7720095d-6188-47b0-b31c-9a2fe452d185",
+      "name": "Wix",
+      "category": "이커머스 및 쇼핑",
+      "categoryKey": "software-ecommerce",
+      "rank": 8,
+      "prevRank": 7,
+      "score": 325.2,
+      "trend": [
+        307.9,
+        314.3,
+        321.2,
+        325.2
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
+      "trendReturn": 0.0562
     },
     {
       "id": "software-ecommerce:28dbc76a-2dd5-4167-9b78-701d99a7e000",
@@ -1009,16 +1009,16 @@
       "category": "이커머스 및 쇼핑",
       "categoryKey": "software-ecommerce",
       "rank": 9,
-      "prevRank": 11,
-      "score": 210.1,
+      "prevRank": 9,
+      "score": 226.3,
       "trend": [
         203.3,
-        203.3,
         199.8,
-        210.1
+        210.1,
+        226.3
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0334
+      "trendReturn": 0.1131
     },
     {
       "id": "software-ecommerce:99b221f6-42a0-4aa3-b2d4-a1790c4128ff",
@@ -1027,15 +1027,15 @@
       "categoryKey": "software-ecommerce",
       "rank": 10,
       "prevRank": 10,
-      "score": 209.4,
+      "score": 211,
       "trend": [
-        195.8,
         197.5,
         203.5,
-        209.4
+        209.4,
+        211
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/software-ecommerce",
-      "trendReturn": 0.0695
+      "trendReturn": 0.0684
     },
     {
       "id": "events-gaming:cefdccd5-c43b-4e13-9f9d-09cf5fbda4b2",
@@ -1044,15 +1044,15 @@
       "categoryKey": "events-gaming",
       "rank": 1,
       "prevRank": 1,
-      "score": 126.8,
+      "score": 123.9,
       "trend": [
-        77.1,
         97.3,
         114.4,
-        126.8
+        126.8,
+        123.9
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.6446
+      "trendReturn": 0.2734
     },
     {
       "id": "events-gaming:01c3f1cb-f479-4539-8228-38202b0e20d1",
@@ -1060,16 +1060,16 @@
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
       "rank": 2,
-      "prevRank": 3,
-      "score": 82.5,
+      "prevRank": 2,
+      "score": 95.1,
       "trend": [
-        49.3,
         58.8,
         73.1,
-        82.5
+        82.5,
+        95.1
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.6734
+      "trendReturn": 0.6173
     },
     {
       "id": "events-gaming:437c8419-9945-422c-a1d8-fc70421002ba",
@@ -1077,475 +1077,475 @@
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
       "rank": 3,
-      "prevRank": 2,
-      "score": 79.3,
+      "prevRank": 3,
+      "score": 84,
       "trend": [
-        65,
         69.2,
         73.2,
-        79.3
+        79.3,
+        84
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.22
-    },
-    {
-      "id": "events-gaming:c5969db5-5071-4631-8e06-8f84d45cfe5f",
-      "name": "PlayX4",
-      "category": "게임 이벤트",
-      "categoryKey": "events-gaming",
-      "rank": 4,
-      "prevRank": 4,
-      "score": 73.5,
-      "trend": [
-        67.2,
-        65.9,
-        72.1,
-        73.5
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.0938
+      "trendReturn": 0.2139
     },
     {
       "id": "events-gaming:06c3abf8-da3f-49c9-8c4e-b3eb48d1ffc8",
       "name": "Tokyo Game Show",
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
-      "rank": 5,
+      "rank": 4,
       "prevRank": 5,
-      "score": 72.7,
+      "score": 78.2,
       "trend": [
-        74.1,
         70,
         68.7,
-        72.7
+        72.7,
+        78.2
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": -0.0189
+      "trendReturn": 0.1171
     },
     {
-      "id": "events-gaming:fcb8f9ab-0db3-46c2-bfbc-e428326a9590",
-      "name": "부산 인디 커넥트 페스티벌",
+      "id": "events-gaming:c5969db5-5071-4631-8e06-8f84d45cfe5f",
+      "name": "PlayX4",
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
-      "rank": 6,
-      "prevRank": 6,
-      "score": 56.8,
+      "rank": 5,
+      "prevRank": 4,
+      "score": 75.4,
       "trend": [
-        44.5,
-        46.8,
-        47.9,
-        56.8
+        65.9,
+        72.1,
+        73.5,
+        75.4
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.2764
-    },
-    {
-      "id": "events-gaming:00fe880d-a95a-4d14-9f01-8dbf8cbba0bb",
-      "name": "리그 오브 레전드 월드 챔피언십",
-      "category": "게임 이벤트",
-      "categoryKey": "events-gaming",
-      "rank": 7,
-      "prevRank": 10,
-      "score": 43.7,
-      "trend": [
-        45.4,
-        34.1,
-        39.4,
-        43.7
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": -0.0374
+      "trendReturn": 0.1442
     },
     {
       "id": "events-gaming:13b3f9d1-193c-4c24-a402-89191c2fa4a0",
       "name": "일러스타 페스",
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
-      "rank": 8,
-      "prevRank": 11,
-      "score": 42.8,
+      "rank": 6,
+      "prevRank": 8,
+      "score": 50.7,
       "trend": [
-        29.4,
         30.6,
         36.7,
-        42.8
+        42.8,
+        50.7
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.4558
+      "trendReturn": 0.6569
     },
     {
       "id": "events-gaming:4cf25300-42ac-4f99-b152-e5700f70391e",
       "name": "코믹월드",
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
-      "rank": 9,
-      "prevRank": 14,
-      "score": 38.4,
+      "rank": 7,
+      "prevRank": 9,
+      "score": 43.6,
       "trend": [
-        20.8,
         16.8,
         30.2,
-        38.4
+        38.4,
+        43.6
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.8462
+      "trendReturn": 1.5952
     },
     {
-      "id": "events-gaming:cbfd2401-8200-43a1-a771-0b458f7a7bd1",
-      "name": "CS2 PGL 메이저 싱가포르",
+      "id": "events-gaming:00fe880d-a95a-4d14-9f01-8dbf8cbba0bb",
+      "name": "리그 오브 레전드 월드 챔피언십",
+      "category": "게임 이벤트",
+      "categoryKey": "events-gaming",
+      "rank": 8,
+      "prevRank": 7,
+      "score": 43.1,
+      "trend": [
+        34.1,
+        39.4,
+        43.7,
+        43.1
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
+      "trendReturn": 0.2639
+    },
+    {
+      "id": "events-gaming:c8fb34ee-cbaa-4d8d-a922-554f55581cdc",
+      "name": "Taipei Game Show",
+      "category": "게임 이벤트",
+      "categoryKey": "events-gaming",
+      "rank": 9,
+      "prevRank": 11,
+      "score": 40.2,
+      "trend": [
+        35.6,
+        31.6,
+        37.8,
+        40.2
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
+      "trendReturn": 0.1292
+    },
+    {
+      "id": "events-gaming:fcb8f9ab-0db3-46c2-bfbc-e428326a9590",
+      "name": "부산 인디 커넥트 페스티벌",
       "category": "게임 이벤트",
       "categoryKey": "events-gaming",
       "rank": 10,
-      "prevRank": 7,
-      "score": 38.1,
+      "prevRank": 6,
+      "score": 39.4,
       "trend": [
-        30.6,
-        38.5,
-        44.5,
-        38.1
+        46.8,
+        47.9,
+        56.8,
+        39.4
       ],
       "sourceUrl": "https://www.genrank.com/ko-kr/c/events-gaming",
-      "trendReturn": 0.2451
+      "trendReturn": -0.1581
     },
     {
-      "id": "content-film-korean:c3407a13-7393-422d-95af-47273c0317ab",
-      "name": "기생충",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
+      "id": "products-home-cleaning:88fd8725-831f-4b53-9393-e4c94661f4c9",
+      "name": "액츠 퍼펙트 실내건조",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 1,
-      "prevRank": 1,
-      "score": 206.6,
-      "trend": [
-        187.8,
-        200.3,
-        210.7,
-        206.6
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.1001
-    },
-    {
-      "id": "content-film-korean:b698f81f-59b5-471b-83b6-4d7870776c9b",
-      "name": "살인의 추억",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 2,
-      "prevRank": 2,
-      "score": 156.9,
-      "trend": [
-        164.7,
-        166.6,
-        159.7,
-        156.9
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": -0.0474
-    },
-    {
-      "id": "content-film-korean:6fa090fd-f1dc-4f56-b6d6-d8cafab79b28",
-      "name": "극한직업",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 3,
       "prevRank": 3,
-      "score": 130.5,
+      "score": 55.7,
       "trend": [
-        125.1,
-        128.7,
-        135.9,
-        130.5
+        36.8,
+        47.6,
+        48.5,
+        55.7
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.0432
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": 0.5136
     },
     {
-      "id": "content-film-korean:a494cba3-6b87-4f6c-94cd-be3a0b42e4ac",
-      "name": "올드보이",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
+      "id": "products-home-cleaning:5dcd962c-3c11-47d3-9531-6299d104e232",
+      "name": "자연퐁 스팀워시",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
+      "rank": 2,
+      "prevRank": 1,
+      "score": 55.3,
+      "trend": [
+        59.3,
+        56.8,
+        59.5,
+        55.3
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": -0.0675
+    },
+    {
+      "id": "products-home-cleaning:f39f4b72-301a-434c-8d65-91ff8531bee7",
+      "name": "커클랜드 울트라 클린",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
+      "rank": 3,
+      "prevRank": 2,
+      "score": 50.7,
+      "trend": [
+        48.5,
+        57.1,
+        55.5,
+        50.7
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": 0.0454
+    },
+    {
+      "id": "products-home-cleaning:482b4141-201f-4304-850e-e4f6bdf3ae72",
+      "name": "다이소",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 4,
-      "prevRank": 4,
-      "score": 130.3,
-      "trend": [
-        109.1,
-        119.5,
-        125.2,
-        130.3
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.1943
-    },
-    {
-      "id": "content-film-korean:47ccc002-4e5f-484f-aa2f-9d73b4244e80",
-      "name": "명량",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 5,
-      "prevRank": 5,
-      "score": 116,
-      "trend": [
-        113.8,
-        109,
-        115.8,
-        116
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.0193
-    },
-    {
-      "id": "content-film-korean:1abd32c0-c764-4c66-9911-fdf628911ef5",
-      "name": "국제시장",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 6,
-      "prevRank": 6,
-      "score": 107.8,
-      "trend": [
-        103,
-        109,
-        108.4,
-        107.8
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.0466
-    },
-    {
-      "id": "content-film-korean:594007e5-f4ba-4c65-a972-3105632569bf",
-      "name": "왕과 사는 남자",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 7,
       "prevRank": 7,
-      "score": 94.5,
+      "score": 43.7,
       "trend": [
-        108.8,
-        103.8,
-        102.7,
-        94.5
+        30.3,
+        39.2,
+        41,
+        43.7
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": -0.1314
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": 0.4422
     },
     {
-      "id": "content-film-korean:1e25536a-25e8-48d6-9c81-603297166ecc",
-      "name": "곡성",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 8,
-      "prevRank": 9,
-      "score": 84.8,
-      "trend": [
-        78.3,
-        79.1,
-        84.9,
-        84.8
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.083
-    },
-    {
-      "id": "content-film-korean:98310553-3732-4f75-8b5d-cd75535274da",
-      "name": "추격자",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 9,
-      "prevRank": 11,
-      "score": 78.9,
-      "trend": [
-        73.6,
-        81.4,
-        79.9,
-        78.9
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.072
-    },
-    {
-      "id": "content-film-korean:6dff54d8-5d34-48f9-b791-283806fa39a0",
-      "name": "파묘",
-      "category": "한국 영화",
-      "categoryKey": "content-film-korean",
-      "rank": 10,
-      "prevRank": 14,
-      "score": 77.3,
-      "trend": [
-        65.5,
-        69.6,
-        69.9,
-        77.3
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/content-film-korean",
-      "trendReturn": 0.1802
-    },
-    {
-      "id": "places-accommodations:f6af32b2-837f-4c24-9665-ab0e891a2566",
-      "name": "파라다이스시티",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 1,
-      "prevRank": 2,
-      "score": 73.2,
-      "trend": [
-        54.8,
-        60.7,
-        66.6,
-        73.2
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.3358
-    },
-    {
-      "id": "places-accommodations:61fa26be-b946-4ba5-a99e-3af86c1279d7",
-      "name": "서울 신라호텔",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 2,
-      "prevRank": 1,
-      "score": 64.5,
-      "trend": [
-        58.8,
-        63.6,
-        68.6,
-        64.5
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.0969
-    },
-    {
-      "id": "places-accommodations:6ea2df37-366a-420e-bc1b-17bdb250d56e",
-      "name": "Signiel Seoul",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 3,
-      "prevRank": 3,
-      "score": 59.3,
-      "trend": [
-        58.5,
-        54.3,
-        57.6,
-        59.3
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.0137
-    },
-    {
-      "id": "places-accommodations:9cf0b4c6-50a0-4d14-b8a0-672c351082bd",
-      "name": "강릉 세인트존스 호텔",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 4,
-      "prevRank": 5,
-      "score": 50.9,
-      "trend": [
-        44.2,
-        52.9,
-        54.3,
-        50.9
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.1516
-    },
-    {
-      "id": "places-accommodations:36b30b81-76e4-496d-b986-28ff8b0f8bcc",
-      "name": "포레스트 리솜",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
+      "id": "products-home-cleaning:1e6c021b-0904-4515-b98f-13fb581dd3d9",
+      "name": "유한락스 곰팡이제거제",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 5,
       "prevRank": 4,
-      "score": 49.3,
+      "score": 42.3,
       "trend": [
-        35.4,
         49.8,
-        56.7,
-        49.3
+        49.7,
+        47,
+        42.3
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.3927
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": -0.1506
     },
     {
-      "id": "places-accommodations:6893af3b-7104-4504-a87a-13c1816c879d",
-      "name": "파라다이스 호텔 부산",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
+      "id": "products-home-cleaning:0b37649e-dbdd-4c46-86fc-e6071bf57e11",
+      "name": "홈스타 곰팡이 싹",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 6,
-      "prevRank": 6,
-      "score": 46.4,
+      "prevRank": 10,
+      "score": 40.3,
       "trend": [
-        36.9,
-        41,
-        46.7,
-        46.4
-      ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.2575
-    },
-    {
-      "id": "places-accommodations:57a2b682-7e38-4b56-b234-2e7c8fe28142",
-      "name": "쏠비치 삼척",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 7,
-      "prevRank": 12,
-      "score": 37.9,
-      "trend": [
-        34.1,
-        33,
         28.4,
-        37.9
+        37.2,
+        35.3,
+        40.3
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.1114
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": 0.419
     },
     {
-      "id": "places-accommodations:9cb949bd-2526-4241-985a-d9ea349bdfe9",
-      "name": "휘닉스 리조트 평창",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
-      "rank": 8,
-      "prevRank": 11,
-      "score": 37.1,
+      "id": "products-home-cleaning:a4037dc8-164b-4a5f-b5f6-59a9d6cdca54",
+      "name": "홈스타 뿌리는 곰팡이 싹",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
+      "rank": 7,
+      "prevRank": 6,
+      "score": 40.2,
       "trend": [
-        29.5,
-        34,
-        30.1,
-        37.1
+        51.7,
+        49.8,
+        41.6,
+        40.2
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": 0.2576
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": -0.2224
     },
     {
-      "id": "places-accommodations:0f10dbb9-182a-4c15-a824-93b2383b18a2",
-      "name": "소노벨 청송",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
+      "id": "products-home-cleaning:48d7d4d7-b9f7-4961-8833-de903b0e819c",
+      "name": "다우니 향수컬렉션 미스티크",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
+      "rank": 8,
+      "prevRank": 5,
+      "score": 40.1,
+      "trend": [
+        53.2,
+        47.4,
+        44.5,
+        40.1
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": -0.2462
+    },
+    {
+      "id": "products-home-cleaning:b51c4d4d-e182-4047-b5af-8e845b8650eb",
+      "name": "비트 라벤더 클린 캡슐세제",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 9,
       "prevRank": 8,
-      "score": 34.5,
+      "score": 33.4,
       "trend": [
-        37.4,
-        34,
-        40.7,
-        34.5
+        39,
+        45.7,
+        41,
+        33.4
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": -0.0775
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": -0.1436
     },
     {
-      "id": "places-accommodations:6fb6b372-1e95-405a-b489-165562591760",
-      "name": "롯데리조트 속초",
-      "category": "호텔 및 숙박",
-      "categoryKey": "places-accommodations",
+      "id": "products-home-cleaning:3779cba5-5d18-4860-a99a-37120d92a295",
+      "name": "퍼실 디스크 프로",
+      "category": "세제 및 청소용품",
+      "categoryKey": "products-home-cleaning",
       "rank": 10,
       "prevRank": 16,
-      "score": 34.3,
+      "score": 31.9,
       "trend": [
-        43.1,
-        31.9,
+        25.1,
+        30.1,
         26.4,
-        34.3
+        31.9
       ],
-      "sourceUrl": "https://www.genrank.com/ko-kr/c/places-accommodations",
-      "trendReturn": -0.2042
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-home-cleaning",
+      "trendReturn": 0.2709
+    },
+    {
+      "id": "products-fashion-activewear:3b482d82-f932-4c26-9c39-614a24c97813",
+      "name": "안다르",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 1,
+      "prevRank": 2,
+      "score": 278.9,
+      "trend": [
+        281,
+        276.3,
+        270.4,
+        278.9
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.0075
+    },
+    {
+      "id": "products-fashion-activewear:b8a25985-4554-466e-b9e3-7a2b5af31417",
+      "name": "젝시믹스",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 2,
+      "prevRank": 1,
+      "score": 269.2,
+      "trend": [
+        275.6,
+        275.6,
+        277.6,
+        269.2
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.0232
+    },
+    {
+      "id": "products-fashion-activewear:8256dd54-1ba7-4dbd-bc43-7a5ea9f4bf6c",
+      "name": "룰루레몬",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 3,
+      "prevRank": 3,
+      "score": 180.5,
+      "trend": [
+        163.6,
+        163.7,
+        177.1,
+        180.5
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": 0.1033
+    },
+    {
+      "id": "products-fashion-activewear:7d46c671-6795-4841-8662-08b3f94d0e54",
+      "name": "Decathlon",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 4,
+      "prevRank": 5,
+      "score": 136.6,
+      "trend": [
+        148.3,
+        147.8,
+        138.3,
+        136.6
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.0789
+    },
+    {
+      "id": "products-fashion-activewear:b0fa8886-f08b-40b4-b2f4-efe46d98989a",
+      "name": "나이키",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 5,
+      "prevRank": 4,
+      "score": 129.5,
+      "trend": [
+        160.3,
+        152.7,
+        146.7,
+        129.5
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.1921
+    },
+    {
+      "id": "products-fashion-activewear:9dcd657c-4909-4847-8ddc-d68940ad59c2",
+      "name": "알로 요가 (Alo Yoga)",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 6,
+      "prevRank": 7,
+      "score": 101.7,
+      "trend": [
+        93.7,
+        90,
+        101.4,
+        101.7
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": 0.0854
+    },
+    {
+      "id": "products-fashion-activewear:f9c031d6-7964-4a13-a576-34a5c1cf63e8",
+      "name": "아디다스",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 7,
+      "prevRank": 6,
+      "score": 96.1,
+      "trend": [
+        99.7,
+        103.5,
+        106.4,
+        96.1
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.0361
+    },
+    {
+      "id": "products-fashion-activewear:6388a27b-39d7-47f7-b63f-df1de4fe5877",
+      "name": "Arena",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 8,
+      "prevRank": 8,
+      "score": 87.8,
+      "trend": [
+        87.1,
+        85.1,
+        86.5,
+        87.8
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": 0.008
+    },
+    {
+      "id": "products-fashion-activewear:8c22b204-e764-4520-bca4-af2ec77b58e4",
+      "name": "언더 아머 (Under Armour)",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 9,
+      "prevRank": 9,
+      "score": 76.8,
+      "trend": [
+        89.9,
+        88.2,
+        85.4,
+        76.8
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.1457
+    },
+    {
+      "id": "products-fashion-activewear:0c175cf2-1ef5-409f-bba8-7b6842891ef5",
+      "name": "Vuori",
+      "category": "애슬레저 및 운동복",
+      "categoryKey": "products-fashion-activewear",
+      "rank": 10,
+      "prevRank": 10,
+      "score": 62.3,
+      "trend": [
+        70.6,
+        71.4,
+        66.2,
+        62.3
+      ],
+      "sourceUrl": "https://www.genrank.com/ko-kr/c/products-fashion-activewear",
+      "trendReturn": -0.1176
     }
   ]
 }
